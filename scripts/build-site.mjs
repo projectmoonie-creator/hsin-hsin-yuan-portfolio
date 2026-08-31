@@ -9,6 +9,7 @@ import {
   normalizeFeaturedWork,
   normalizeGlobalPressItem,
   normalizeHeroMedia,
+  normalizeIdentityProfiles,
   validateSiteCopy,
 } from "./lib/portfolio-contract.mjs";
 import { verifyHeroDerivativeManifest } from "./lib/hero-image-delivery.mjs";
@@ -17,6 +18,7 @@ import {
   verifyFeaturedReelDerivativeManifest,
 } from "./lib/featured-reel-delivery.mjs";
 import { loadMediaManifest } from "./lib/media-manifest.mjs";
+import { prepareIdentityProfileLogos } from "./prepare-identity-profile-logos.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = join(__dirname, "..");
@@ -78,6 +80,7 @@ export function loadSiteData(baseDir = root) {
   const site = JSON.parse(readFileSync(join(baseDir, "data/site.json"), "utf8"));
   const privacy = JSON.parse(readFileSync(join(baseDir, "data/privacy.json"), "utf8"));
   validateSiteCopy(site);
+  site.identityProfiles = normalizeIdentityProfiles(site.identityProfiles);
   site.heroMedia = normalizeHeroMedia(site.heroMedia);
   return {
     site,
@@ -649,10 +652,16 @@ function renderContactLink(link, { className = "" } = {}) {
   return `<a${classAttribute} href="${escapeHtml(link.href)}"${target}>${escapeHtml(link.label)}</a>`;
 }
 
+function renderIdentityProfileLink(profile) {
+  const logo = profile.logo;
+  if (!logo) return renderContactLink(profile);
+  return `<a class="contact-profile-link" data-profile-id="${escapeHtml(profile.id)}" href="${escapeHtml(profile.href)}" target="_blank" rel="noreferrer" aria-label="${escapeHtml(profile.label)}" data-logo-size="${escapeHtml(profile.opticalSize || logo.opticalSize)}" style="--contact-profile-logo-height: ${logo.opticalToken.height}px; --contact-profile-logo-max-width: ${logo.opticalToken.maxWidth}px"><img class="contact-profile-logo" src="${escapeHtml(logo.src)}" width="${logo.dimensions.width}" height="${logo.dimensions.height}" alt="" aria-hidden="true" loading="lazy"></a>`;
+}
+
 function renderContactLinks({ profiles, privacyLink, ariaLabel, profilesAriaLabel }) {
   return `<nav class="contact-links" aria-label="${escapeHtml(ariaLabel)}">
               <div class="contact-profile-links" role="group" aria-label="${escapeHtml(profilesAriaLabel)}">
-                ${profiles.map((profile) => renderContactLink(profile)).join("")}
+                ${profiles.map(renderIdentityProfileLink).join("")}
               </div>
               ${renderContactLink(privacyLink, { className: "contact-privacy-link" })}
             </nav>`;
@@ -979,6 +988,7 @@ function build() {
   normalizeHeroMedia(rawSite.heroMedia);
   verifyHeroDerivativeManifest({ root, heroMedia: rawSite.heroMedia });
   verifyFeaturedReelDerivativeManifest({ root, manifest: MEDIA_MANIFEST });
+  prepareIdentityProfileLogos({ baseDir: root, profiles: rawSite.identityProfiles });
 
   const dist = join(root, "dist");
   rmSync(dist, { force: true, recursive: true });

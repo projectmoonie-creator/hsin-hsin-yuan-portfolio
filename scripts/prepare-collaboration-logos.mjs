@@ -56,7 +56,7 @@ function applySourceTreatment(source, mime, sourceTreatment) {
   return Buffer.from(treated);
 }
 
-export function buildMonochromeSvg({ source, mime, width, height, sourceTreatment }) {
+export function buildMonochromeSvg({ source, mime, width, height, sourceTreatment, targetRgb = MONO_RGB }) {
   if (!Buffer.isBuffer(source)) throw new Error("logo source must be a Buffer");
   if (!Number.isInteger(width) || width <= 0 || !Number.isInteger(height) || height <= 0) {
     throw new Error("logo dimensions must be positive integers");
@@ -68,10 +68,15 @@ export function buildMonochromeSvg({ source, mime, width, height, sourceTreatmen
   const preparedSource = applySourceTreatment(source, mime, sourceTreatment);
   if (mime === "image/svg+xml") assertSafeSvg(preparedSource.toString("utf8"));
 
+  if (!targetRgb || typeof targetRgb !== "object"
+    || !["r", "g", "b"].every((channel) => Number.isFinite(targetRgb[channel])
+      && targetRgb[channel] >= 0 && targetRgb[channel] <= 1)) {
+    throw new Error("targetRgb channels must be finite numbers between 0 and 1");
+  }
   const matrix = [
-    `0 0 0 0 ${MONO_RGB.r.toFixed(6)}`,
-    `0 0 0 0 ${MONO_RGB.g.toFixed(6)}`,
-    `0 0 0 0 ${MONO_RGB.b.toFixed(6)}`,
+    `0 0 0 0 ${targetRgb.r.toFixed(6)}`,
+    `0 0 0 0 ${targetRgb.g.toFixed(6)}`,
+    `0 0 0 0 ${targetRgb.b.toFixed(6)}`,
     "0 0 0 1 0",
   ].join(" ");
   const data = preparedSource.toString("base64");

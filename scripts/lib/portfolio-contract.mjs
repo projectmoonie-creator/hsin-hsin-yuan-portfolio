@@ -51,6 +51,12 @@ export const COLLABORATION_LOGO_OPTICAL_TOKENS = Object.freeze({
 export const COLLABORATION_LOGO_SOURCE_TREATMENTS = Object.freeze([
   "remove-background-rects",
 ]);
+export const IDENTITY_PROFILE_LOGO_OPTICAL_TOKENS = Object.freeze({
+  identity: Object.freeze({ height: 52, maxWidth: 64 }),
+});
+export const IDENTITY_PROFILE_LOGO_SOURCE_TREATMENTS = Object.freeze([
+  "monochrome-white",
+]);
 
 export const FIELD_CLASSIFICATION = Object.freeze({
   featured: Object.freeze({
@@ -177,6 +183,62 @@ function freezeDeep(value) {
   return Object.freeze(value);
 }
 
+function validateIdentityProfileLogo(profile, profileKind) {
+  const logoKind = `${profileKind} logo`;
+  requireObject(profile.logo, logoKind);
+  rejectUnknownFields(
+    profile.logo,
+    [
+      "src", "sourceFile", "dimensions", "opticalSize", "sourceUrl",
+      "sourceSha256", "sourceCheckedAt", "rightsStatus", "sourceTreatment",
+    ],
+    logoKind,
+  );
+  for (const field of [
+    "src", "sourceFile", "dimensions", "opticalSize", "sourceUrl",
+    "sourceSha256", "sourceCheckedAt", "rightsStatus", "sourceTreatment",
+  ]) {
+    requireField(profile.logo, field, logoKind);
+  }
+  const publicPathSegments = String(profile.logo.src).split("/");
+  if (!/^\/assets\/logos\/identity-[a-z0-9-]+-mono\.svg$/.test(profile.logo.src)
+    || profile.logo.src.includes("\\")
+    || profile.logo.src.includes("//")
+    || publicPathSegments.some((segment) => segment === "." || segment === "..")) {
+    throw new Error(`${logoKind} src must be a normalized local identity logo asset`);
+  }
+  if (!/^assets\/identity-logos\/sources\/[a-z0-9-]+\.(?:png|svg)$/.test(profile.logo.sourceFile)
+    || profile.logo.sourceFile.includes("\\")
+    || profile.logo.sourceFile.includes("//")) {
+    throw new Error(`${logoKind} sourceFile must be a normalized identity source asset`);
+  }
+  requireObject(profile.logo.dimensions, `${logoKind} dimensions`);
+  rejectUnknownFields(profile.logo.dimensions, ["width", "height"], `${logoKind} dimensions`);
+  for (const field of ["width", "height"]) {
+    if (!Number.isInteger(profile.logo.dimensions[field]) || profile.logo.dimensions[field] <= 0) {
+      throw new Error(`${logoKind} dimensions ${field} must be a positive integer`);
+    }
+  }
+  if (!IDENTITY_PROFILE_LOGO_OPTICAL_TOKENS[profile.logo.opticalSize]) {
+    throw new Error(`${logoKind} opticalSize must be one of: ${Object.keys(IDENTITY_PROFILE_LOGO_OPTICAL_TOKENS).join(", ")}`);
+  }
+  if (!isHttpsUrl(profile.logo.sourceUrl)) {
+    throw new Error(`${logoKind} sourceUrl must be an HTTPS URL`);
+  }
+  if (!/^[0-9a-f]{64}$/.test(profile.logo.sourceSha256)) {
+    throw new Error(`${logoKind} sourceSha256 must be a lowercase SHA-256`);
+  }
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(profile.logo.sourceCheckedAt)) {
+    throw new Error(`${logoKind} sourceCheckedAt must use YYYY-MM-DD`);
+  }
+  if (profile.logo.rightsStatus !== "official-mark-nominative-use") {
+    throw new Error(`${logoKind} rightsStatus must be official-mark-nominative-use`);
+  }
+  if (!IDENTITY_PROFILE_LOGO_SOURCE_TREATMENTS.includes(profile.logo.sourceTreatment)) {
+    throw new Error(`${logoKind} sourceTreatment must be one of: ${IDENTITY_PROFILE_LOGO_SOURCE_TREATMENTS.join(", ")}`);
+  }
+}
+
 function validateIdentityProfiles(source, kind) {
   const profiles = source.identityProfiles;
   if (!Array.isArray(profiles) || profiles.length === 0) {
@@ -188,7 +250,7 @@ function validateIdentityProfiles(source, kind) {
   for (const [index, profile] of profiles.entries()) {
     const profileKind = `${kind} identityProfiles[${index}]`;
     requireObject(profile, profileKind);
-    rejectUnknownFields(profile, ["id", "label", "href"], profileKind);
+    rejectUnknownFields(profile, ["id", "label", "href", "logo"], profileKind);
     for (const field of ["id", "label", "href"]) {
       if (typeof profile[field] !== "string" || !profile[field].trim()) {
         throw new Error(`${profileKind} requires ${field}`);
@@ -199,9 +261,37 @@ function validateIdentityProfiles(source, kind) {
     }
     if (ids.has(profile.id)) throw new Error(`${profileKind} has duplicate id ${profile.id}`);
     if (hrefs.has(profile.href)) throw new Error(`${profileKind} has duplicate href ${profile.href}`);
+    if (profile.logo) validateIdentityProfileLogo(profile, profileKind);
     ids.add(profile.id);
     hrefs.add(profile.href);
   }
+}
+
+export function normalizeIdentityProfiles(profiles) {
+  if (!Array.isArray(profiles)) throw new Error("Identity profile collection must be an array");
+  const ids = new Set();
+  const hrefs = new Set();
+  return profiles.map((profile, index) => {
+    const profileKind = `IdentityProfile[${index}]`;
+    requireObject(profile, profileKind);
+    if (ids.has(profile.id)) throw new Error(`IdentityProfile id must be unique: ${profile.id}`);
+    if (hrefs.has(profile.href)) throw new Error(`IdentityProfile href must be unique: ${profile.href}`);
+    ids.add(profile.id);
+    hrefs.add(profile.href);
+    return {
+      id: profile.id,
+      label: profile.label,
+      href: profile.href,
+      ...(profile.logo ? {
+        logo: {
+          src: profile.logo.src,
+          dimensions: { ...profile.logo.dimensions },
+          opticalSize: profile.logo.opticalSize,
+          opticalToken: { ...IDENTITY_PROFILE_LOGO_OPTICAL_TOKENS[profile.logo.opticalSize] },
+        },
+      } : {}),
+    };
+  });
 }
 
 export function validateSiteCopy(source) {

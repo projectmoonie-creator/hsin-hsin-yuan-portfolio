@@ -35,6 +35,18 @@ test("monochrome derivatives are deterministic, self-contained, and preserve alp
   assert.doesNotMatch(first, /(?:href|src)=["']https?:\/\//);
 });
 
+test("monochrome derivatives can use the approved white mark for identity links", () => {
+  const derivative = logoAssets.buildMonochromeSvg({
+    source: Buffer.from("safe raster bytes"),
+    mime: "image/png",
+    width: 83,
+    height: 76,
+    targetRgb: { r: 1, g: 1, b: 1 },
+  });
+
+  assert.match(derivative, /0 0 0 0 1\.000000/);
+});
+
 test("SVG background removal preserves the official paths on transparency", () => {
   const derivative = logoAssets.buildMonochromeSvg({
     source: Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"><rect width="100" height="50"/><path d="M0 0h10v10z"/></svg>'),

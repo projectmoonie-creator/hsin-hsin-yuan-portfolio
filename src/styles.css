@@ -1298,16 +1298,52 @@ a.archive-card-media-link:focus-visible {
 }
 
 .contact-profile-links {
+  --contact-profile-logo-size: clamp(3.25rem, 5vw, 4rem);
   display: flex;
   flex-wrap: wrap;
   gap: 0.8rem 1.2rem;
+}
+
+.contact-profile-link {
+  align-items: center;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: rgba(247, 242, 232, 0.72);
+  display: inline-flex;
+  justify-content: center;
+  min-height: var(--contact-profile-logo-size);
+  min-width: var(--contact-profile-logo-size);
+  padding: 0.35rem;
+  text-decoration: none;
+  transition: border-color 180ms ease, color 180ms ease, transform 180ms ease;
+}
+
+.contact-profile-link:hover,
+.contact-profile-link:focus-visible {
+  border-color: rgba(216, 255, 62, 0.42);
+  color: var(--ink);
+  transform: translateY(-2px);
+}
+
+.contact-profile-link:focus-visible {
+  outline: 2px solid var(--acid);
+  outline-offset: 3px;
+}
+
+.contact-profile-logo {
+  display: block;
+  height: var(--contact-profile-logo-height);
+  max-width: min(100%, var(--contact-profile-logo-max-width));
+  object-fit: contain;
+  opacity: 0.78;
+  width: auto;
 }
 
 .contact-privacy-link {
   margin-inline-start: auto;
 }
 
-.contact-links a {
+.contact-links > .contact-privacy-link {
   color: var(--muted);
   font-size: 0.9rem;
   font-weight: 800;

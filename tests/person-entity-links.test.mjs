@@ -7,9 +7,39 @@ import { loadSiteData, loadWorks, renderPage } from "../scripts/build-site.mjs";
 
 const root = process.cwd();
 const expectedProfiles = [
-  { id: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/hsinhsinyuan" },
-  { id: "instagram", label: "Instagram", href: "https://www.instagram.com/yuan4608/" },
-  { id: "github", label: "GitHub", href: "https://github.com/projectmoonie-creator" },
+  {
+    id: "linkedin",
+    label: "LinkedIn",
+    href: "https://www.linkedin.com/in/hsinhsinyuan",
+    logo: {
+      src: "/assets/logos/identity-linkedin-mono.svg",
+      dimensions: { width: 48, height: 48 },
+      opticalSize: "identity",
+      opticalToken: { height: 52, maxWidth: 64 },
+    },
+  },
+  {
+    id: "instagram",
+    label: "Instagram",
+    href: "https://www.instagram.com/yuan4608/",
+    logo: {
+      src: "/assets/logos/identity-instagram-mono.svg",
+      dimensions: { width: 24, height: 24 },
+      opticalSize: "identity",
+      opticalToken: { height: 52, maxWidth: 64 },
+    },
+  },
+  {
+    id: "github",
+    label: "GitHub",
+    href: "https://github.com/projectmoonie-creator",
+    logo: {
+      src: "/assets/logos/identity-github-mono.svg",
+      dimensions: { width: 98, height: 96 },
+      opticalSize: "identity",
+      opticalToken: { height: 52, maxWidth: 64 },
+    },
+  },
 ];
 const excludedEvidenceUrls = [
   "https://www.taiwanplus.com/shows/documentary/arts/410/my-art-my-voice/250220001/whats-the-vibe-in-taiwan-my-art-my-voice",
@@ -54,7 +84,13 @@ test("bilingual Contact renders one centralized profile cluster and localized Pr
 
     for (const profile of expectedProfiles) {
       const escaped = profile.href.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-      assert.match(nav, new RegExp(`<a href="${escaped}" target="_blank" rel="noreferrer">${profile.label}<\\/a>`));
+      assert.match(
+        nav,
+        new RegExp(
+          `<a class="contact-profile-link" data-profile-id="${profile.id}"[^>]*href="${escaped}"[^>]*aria-label="${profile.label}"[^>]*>\\s*<img class="contact-profile-logo"[^>]*src="${profile.logo.src}"[^>]*alt="" aria-hidden="true"`,
+        ),
+      );
+      assert.doesNotMatch(nav, new RegExp(`>${profile.label}<\\/a>`));
       assert.equal(html.split(profile.href).length - 1, 2, `${profile.label} appears once in HTML and once in JSON-LD`);
     }
 
@@ -79,4 +115,6 @@ test("Contact profile utility CSS keeps the cluster together and Privacy at the 
   assert.match(css, /\.contact-links\s*{[\s\S]*?align-items:\s*center;[\s\S]*?flex-wrap:\s*wrap;/);
   assert.match(css, /\.contact-profile-links\s*{[\s\S]*?display:\s*flex;[\s\S]*?flex-wrap:\s*wrap;/);
   assert.match(css, /\.contact-privacy-link\s*{[\s\S]*?margin-inline-start:\s*auto;/);
+  assert.match(css, /\.contact-profile-link\s*{[\s\S]*?min-height:\s*var\(--contact-profile-logo-size\);/);
+  assert.match(css, /\.contact-profile-logo\s*{[\s\S]*?height:\s*var\(--contact-profile-logo-height\);/);
 });

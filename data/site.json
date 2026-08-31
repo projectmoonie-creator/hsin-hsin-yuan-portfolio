@@ -39,9 +39,54 @@
     "rightsStatus": "user-supplied-local-source"
   },
   "identityProfiles": [
-    {"id": "linkedin", "label": "LinkedIn", "href": "https://www.linkedin.com/in/hsinhsinyuan"},
-    {"id": "instagram", "label": "Instagram", "href": "https://www.instagram.com/yuan4608/"},
-    {"id": "github", "label": "GitHub", "href": "https://github.com/projectmoonie-creator"}
+    {
+      "id": "linkedin",
+      "label": "LinkedIn",
+      "href": "https://www.linkedin.com/in/hsinhsinyuan",
+      "logo": {
+        "src": "/assets/logos/identity-linkedin-mono.svg",
+        "sourceFile": "assets/identity-logos/sources/linkedin.svg",
+        "dimensions": {"width": 48, "height": 48},
+        "opticalSize": "identity",
+        "sourceUrl": "https://delivery-p143253-e1476319.adobeaemcloud.com/adobe/assets/urn:aaid:aem:cdd21f1b-fa7e-4cb1-951b-310afb840af2/original/as/icons.svg",
+        "sourceSha256": "d8e9bdd30b13147a3d3917a3c2b0e5c2c27531c17fd792629e4d2172cea07782",
+        "sourceCheckedAt": "2026-08-31",
+        "rightsStatus": "official-mark-nominative-use",
+        "sourceTreatment": "monochrome-white"
+      }
+    },
+    {
+      "id": "instagram",
+      "label": "Instagram",
+      "href": "https://www.instagram.com/yuan4608/",
+      "logo": {
+        "src": "/assets/logos/identity-instagram-mono.svg",
+        "sourceFile": "assets/identity-logos/sources/instagram.svg",
+        "dimensions": {"width": 24, "height": 24},
+        "opticalSize": "identity",
+        "sourceUrl": "https://raw.githubusercontent.com/simple-icons/simple-icons/f9de018a6ac363046556c8e42aceef96ce25ae3c/icons/instagram.svg",
+        "sourceSha256": "f53af2d1fc5292ba1433b5c1faf50005ce6a997fa302d1816989929f379a59dc",
+        "sourceCheckedAt": "2026-08-31",
+        "rightsStatus": "official-mark-nominative-use",
+        "sourceTreatment": "monochrome-white"
+      }
+    },
+    {
+      "id": "github",
+      "label": "GitHub",
+      "href": "https://github.com/projectmoonie-creator",
+      "logo": {
+        "src": "/assets/logos/identity-github-mono.svg",
+        "sourceFile": "assets/identity-logos/sources/github.svg",
+        "dimensions": {"width": 98, "height": 96},
+        "opticalSize": "identity",
+        "sourceUrl": "https://brand.github.com/GitHub_Logos.zip",
+        "sourceSha256": "ccd84c89b1056345608fc3489357f8acc7397e49a3cdc2d418b6c8016911d47b",
+        "sourceCheckedAt": "2026-08-31",
+        "rightsStatus": "official-mark-nominative-use",
+        "sourceTreatment": "monochrome-white"
+      }
+    }
   ],
   "en": {
     "metaTitle": "Hsin-Hsin Yuan | Documentary Director & Bilingual Producer, Taiwan",
