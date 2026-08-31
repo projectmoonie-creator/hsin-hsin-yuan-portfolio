@@ -1,8 +1,30 @@
 # Portfolio Status
 
-Updated: 2026-08-24
+Updated: 2026-08-31
 
 State: `READY`
+
+## Current Bounded Package — Identity Profile Logo Presentation
+
+- Scope: replace the Contact text links for LinkedIn, Instagram, and GitHub
+  with a larger, clean, monochrome logo cluster. URLs, Person JSON-LD
+  `sameAs`, Privacy routing, and the existing platform wall remain unchanged.
+- Sources are frozen locally with provenance: LinkedIn official `[in]` vector,
+  GitHub official Invertocat, and the pinned Simple Icons Instagram mark. The
+  public derivatives are self-contained SVGs with accessible `aria-label`
+  links and no visible label text.
+- Implementation commit: `e01be1c` on `codex/hero-cover-refresh`; no push,
+  merge, `main`, or Production action was taken.
+- Gates: focused and full `189/189` tests, fresh build, design-contract audit,
+  Figma export, `npm audit --omit=dev` with zero vulnerabilities, and bilingual
+  desktop/mobile Playwright checks all pass. `featured-reels:check` remains an
+  existing open item caused only by untouched iCloud ` 2` conflict copies.
+- Preview: Vercel `dpl_BSjqYTA37EAUKVquSnFQsxNjGEAp`, target `preview`,
+  `READY`, URL `https://hsin-hsin-yuan-portfolio-preview-flhnvluve.vercel.app`.
+  A new Shareable Link replaced the prior sole link; its access token remains
+  outside the repository.
+- Exact next action: choose whether to merge locally, push/create a PR, or
+  keep this branch as-is. Production remains unchanged.
 
 ## Current Operating Rule — One Authorization Envelope Per Package
 
