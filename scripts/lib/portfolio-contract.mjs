@@ -177,12 +177,43 @@ function freezeDeep(value) {
   return Object.freeze(value);
 }
 
+function validateIdentityProfiles(source, kind) {
+  const profiles = source.identityProfiles;
+  if (!Array.isArray(profiles) || profiles.length === 0) {
+    throw new Error(`${kind} identityProfiles must be a non-empty array`);
+  }
+
+  const ids = new Set();
+  const hrefs = new Set();
+  for (const [index, profile] of profiles.entries()) {
+    const profileKind = `${kind} identityProfiles[${index}]`;
+    requireObject(profile, profileKind);
+    rejectUnknownFields(profile, ["id", "label", "href"], profileKind);
+    for (const field of ["id", "label", "href"]) {
+      if (typeof profile[field] !== "string" || !profile[field].trim()) {
+        throw new Error(`${profileKind} requires ${field}`);
+      }
+    }
+    if (!/^https:\/\/[^\s]+$/.test(profile.href)) {
+      throw new Error(`${profileKind} href must be an absolute HTTPS URL`);
+    }
+    if (ids.has(profile.id)) throw new Error(`${profileKind} has duplicate id ${profile.id}`);
+    if (hrefs.has(profile.href)) throw new Error(`${profileKind} has duplicate href ${profile.href}`);
+    ids.add(profile.id);
+    hrefs.add(profile.href);
+  }
+}
+
 export function validateSiteCopy(source) {
   const kind = "Site copy";
   requireObject(source, kind);
+  validateIdentityProfiles(source, kind);
   const availabilityByLocale = {};
   for (const locale of ["en", "zh"]) {
     requireObject(source[locale], `${kind} ${locale}`);
+    if (Object.hasOwn(source[locale], "contactLinks")) {
+      throw new Error(`${kind} ${locale} contains retired contactLinks`);
+    }
     if (typeof source[locale].navPrimaryAria !== "string" || !source[locale].navPrimaryAria.trim()) {
       throw new Error(`${kind} ${locale} requires navPrimaryAria`);
     }

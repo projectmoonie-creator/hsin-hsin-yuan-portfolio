@@ -169,7 +169,7 @@ test("site data owns one ordered identity profile collection", () => {
 test("bilingual Contact renders one centralized profile cluster and localized Privacy", () => {
   for (const [lang, navLabel, profilesLabel, privacyLabel] of [
     ["en", "Profiles and privacy", "Public profiles", "Privacy"],
-    ["zh", "公開平台與隱私權", "公開平台", "隱私權說明"],
+    ["zh", "公開平台與隱私權", "公開平台", "隱私權"],
   ]) {
     const { html } = render(lang);
     const nav = contactNav(html);

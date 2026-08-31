@@ -363,8 +363,15 @@ test("featured taglines keep their bilingual field while allowing one locale to 
   );
 });
 
+const sampleIdentityProfiles = [
+  { id: "linkedin", label: "LinkedIn", href: "https://www.linkedin.com/in/hsinhsinyuan" },
+  { id: "instagram", label: "Instagram", href: "https://www.instagram.com/yuan4608/" },
+  { id: "github", label: "GitHub", href: "https://github.com/projectmoonie-creator" },
+];
+
 test("site availability keeps a shared positional shape while each locale may intentionally blank a slot", () => {
   const source = {
+    identityProfiles: sampleIdentityProfiles,
     en: { navPrimaryAria: "Primary", availability: ["Research", "Editing"] },
     zh: { navPrimaryAria: "主要導覽", availability: ["研究", ""] },
   };
@@ -374,6 +381,7 @@ test("site availability keeps a shared positional shape while each locale may in
   assert.equal(source.zh.availability[1], "");
   assert.throws(
     () => validateSiteCopy({
+      ...source,
       en: { navPrimaryAria: "Primary", availability: ["Research", "Editing"] },
       zh: { navPrimaryAria: "主要導覽", availability: ["研究"] },
     }),
@@ -381,6 +389,7 @@ test("site availability keeps a shared positional shape while each locale may in
   );
   assert.throws(
     () => validateSiteCopy({
+      ...source,
       en: { navPrimaryAria: "Primary", availability: ["Research", "Editing"] },
       zh: { navPrimaryAria: "主要導覽", availability: ["研究", "   "] },
     }),
@@ -388,10 +397,35 @@ test("site availability keeps a shared positional shape while each locale may in
   );
   assert.throws(
     () => validateSiteCopy({
+      ...source,
       en: { navPrimaryAria: "Primary", availability: ["Research"] },
       zh: { availability: ["研究"] },
     }),
     /zh.*navPrimaryAria/,
+  );
+});
+
+test("site copy requires canonical identity profiles and rejects retired locale links", () => {
+  const source = {
+    identityProfiles: sampleIdentityProfiles,
+    en: { navPrimaryAria: "Primary", availability: ["Research"] },
+    zh: { navPrimaryAria: "主要導覽", availability: ["研究"] },
+  };
+
+  assert.equal(validateSiteCopy(source), source);
+  assert.throws(
+    () => validateSiteCopy({
+      ...source,
+      identityProfiles: [...sampleIdentityProfiles, { ...sampleIdentityProfiles[0], id: "linkedin-copy" }],
+    }),
+    /duplicate href/,
+  );
+  assert.throws(
+    () => validateSiteCopy({
+      ...source,
+      en: { ...source.en, contactLinks: [] },
+    }),
+    /retired contactLinks/,
   );
 });
 

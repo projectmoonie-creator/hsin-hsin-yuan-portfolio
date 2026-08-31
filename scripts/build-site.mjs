@@ -642,14 +642,20 @@ function renderCollaborations(items = [], lang) {
     .join("");
 }
 
-function renderContactLinks(links = []) {
-  return links
-    .map((link) => {
-      const external = /^https?:\/\//.test(link.href);
-      const target = external ? ' target="_blank" rel="noreferrer"' : "";
-      return `<a href="${escapeHtml(link.href)}"${target}>${escapeHtml(link.label)}</a>`;
-    })
-    .join("");
+function renderContactLink(link, { className = "" } = {}) {
+  const external = /^https?:\/\//.test(link.href);
+  const target = external ? ' target="_blank" rel="noreferrer"' : "";
+  const classAttribute = className ? ` class="${escapeHtml(className)}"` : "";
+  return `<a${classAttribute} href="${escapeHtml(link.href)}"${target}>${escapeHtml(link.label)}</a>`;
+}
+
+function renderContactLinks({ profiles, privacyLink, ariaLabel, profilesAriaLabel }) {
+  return `<nav class="contact-links" aria-label="${escapeHtml(ariaLabel)}">
+              <div class="contact-profile-links" role="group" aria-label="${escapeHtml(profilesAriaLabel)}">
+                ${profiles.map((profile) => renderContactLink(profile)).join("")}
+              </div>
+              ${renderContactLink(privacyLink, { className: "contact-privacy-link" })}
+            </nav>`;
 }
 
 function renderContactHeading(copy) {
@@ -703,12 +709,7 @@ function renderContactForm(copy) {
 function renderPersonJsonLd(site) {
   const en = site.site.en;
   const sameAs = Array.from(
-    new Set([
-      ...(en.contactLinks || []).map((link) => link.href),
-      "https://www.taiwanplus.com/shows/documentary/arts/410/my-art-my-voice/250220001/whats-the-vibe-in-taiwan-my-art-my-voice",
-      "https://www.mirrormedia.mg/story/20250224insight002",
-      "https://www.verymulan.com/story/真誠地往前走，走進創作的大海：專訪巴黎文化奧運紀錄片導演袁欣欣-15241.html",
-    ]),
+    new Set(site.site.identityProfiles.map((profile) => profile.href)),
   );
 
   return {
@@ -958,10 +959,12 @@ export function renderPage({ lang, site, works }) {
             ${renderContactHeading(copy)}
             <p>${escapeHtml(copy.contactSubcopy)}</p>
             ${renderContactForm(copy)}
-            <div class="contact-links">${renderContactLinks([
-              ...(copy.contactLinks || []),
-              { label: site.privacy[lang].privacyLinkLabel, href: `/${lang}/privacy/` },
-            ])}</div>
+            ${renderContactLinks({
+              profiles: site.site.identityProfiles,
+              privacyLink: { label: site.privacy[lang].privacyLinkLabel, href: `/${lang}/privacy/` },
+              ariaLabel: copy.contactLinksAria,
+              profilesAriaLabel: copy.identityProfilesAria,
+            })}
           </div>
         </section>
       </main>

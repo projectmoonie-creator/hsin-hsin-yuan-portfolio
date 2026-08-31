@@ -1581,7 +1581,10 @@ test("renderPage creates bilingual page with scroll-stack works and video fallba
   assert.match(html, /<script type="application\/ld\+json">/);
   assert.match(html, /"@type":"Person"/);
   assert.match(html, /"name":"Hsin-Hsin Yuan"/);
-  assert.match(html, /"sameAs":\["https:\/\/github.com\/projectmoonie-creator"/);
+  assert.match(
+    html,
+    /"sameAs":\["https:\/\/www\.linkedin\.com\/in\/hsinhsinyuan","https:\/\/www\.instagram\.com\/yuan4608\/","https:\/\/github\.com\/projectmoonie-creator"\]/,
+  );
   assert.doesNotMatch(html, /20260712-strip-first/);
   assert.match(html, /styles\.css\?v=[a-f0-9]{12}/);
   assert.match(html, /main\.js\?v=[a-f0-9]{12}/);
