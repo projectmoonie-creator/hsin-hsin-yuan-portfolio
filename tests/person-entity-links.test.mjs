@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import test from "node:test";
 
@@ -71,4 +72,11 @@ test("Person sameAs contains only confirmed identity profiles", () => {
   const person = personJsonLd(html);
   assert.deepEqual(person.sameAs, expectedProfiles.map((profile) => profile.href));
   for (const url of excludedEvidenceUrls) assert.equal(person.sameAs.includes(url), false);
+});
+
+test("Contact profile utility CSS keeps the cluster together and Privacy at the far edge", () => {
+  const css = readFileSync(join(root, "src/styles.css"), "utf8");
+  assert.match(css, /\.contact-links\s*{[\s\S]*?align-items:\s*center;[\s\S]*?flex-wrap:\s*wrap;/);
+  assert.match(css, /\.contact-profile-links\s*{[\s\S]*?display:\s*flex;[\s\S]*?flex-wrap:\s*wrap;/);
+  assert.match(css, /\.contact-privacy-link\s*{[\s\S]*?margin-inline-start:\s*auto;/);
 });

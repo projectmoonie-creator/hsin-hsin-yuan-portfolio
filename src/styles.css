@@ -1287,6 +1287,7 @@ a.archive-card-media-link:focus-visible {
 }
 
 .contact-links {
+  align-items: center;
   border-top: 1px solid var(--line);
   display: flex;
   flex-wrap: wrap;
@@ -1294,6 +1295,16 @@ a.archive-card-media-link:focus-visible {
   margin-top: 2rem;
   max-width: 44rem;
   padding-top: 1rem;
+}
+
+.contact-profile-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem 1.2rem;
+}
+
+.contact-privacy-link {
+  margin-inline-start: auto;
 }
 
 .contact-links a {
