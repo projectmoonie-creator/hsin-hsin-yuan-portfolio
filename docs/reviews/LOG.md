@@ -446,3 +446,10 @@ packages.
 - Docs: canonical PageSpeed target and baseline semantics corrected; build-date sitemap `lastmod` and Chinese `lang` specificity remain out-of-scope candidates with no runtime expansion.
 - PageSpeed: required apex attempt returned Google 429 / daily quota 0, so no score is claimed; retry read-only on/after 2026-08-29 only when official service can complete.
 - Outcome: **PASS** after docs-only closeout commit is read back on the active branch; no second `main` push/Production, DNS/Search Console mutation, Contact, LinkedIn-path inclusion, or protected-file action.
+
+## 2026-09-29 — Hero reel + timecode HUD (codex/hero-cover-refresh)
+- Scope: producer-approved lo-fi proposal; Hero still replaced by owned Paris acrobat frame; silent 4:3 Hero reel (1280/720) after image load; "Play with sound" native dialog for the 30s film; decorative scroll timecode HUD; opaque top bar fixes header/text overlap.
+- Timebox: ~85 active minutes of the 90-minute box; stopped at Preview hand-off.
+- Validation: full 197/197, build, design audit, desktop/mobile/reduced-motion Playwright (VP9 stand-ins for H.264 in sandbox Chromium).
+- External review: not run in this session (Gemini unavailable here); required before any `main`/Production step.
+- Open items: Artlist music swap for the film; Dragon TV/Screenhouse logo legibility; empty Official-page thumbnails.

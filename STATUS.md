@@ -1,8 +1,33 @@
 # Portfolio Status
 
-Updated: 2026-08-31
+Updated: 2026-09-29
 
 State: `READY`
+
+## Current Bounded Package — Hero Reel And Timecode HUD (2026-09-29)
+
+- Producer approval (2026-09-29, lo-fi proposal accepted in chat): replace the
+  AI-looking laptop Hero with owned-work footage, add a silent Hero reel plus a
+  "Play with sound" dialog for the 30-second portfolio film, add a decorative
+  scroll timecode HUD, and fix the header overlap defect. Envelope: local
+  source/tests/docs, commits on `codex/hero-cover-refresh`, one static Preview.
+  Excluded: `main`, Production, alias/domain, Contact.
+- Baseline `78792e7`; owned paths: `data/site.json` heroMedia, Hero
+  derivatives, `public/assets/hero-reel/`, `scripts/build-site.mjs` Hero/HUD
+  markup, `scripts/lib/portfolio-contract.mjs` reel contract, `src/hero-reel.js`,
+  `src/timeline-hud.js`, `src/site-motion.js`, `src/styles.css`, tests, Figma
+  export, design contract, Bible QA line.
+- Hero still: `hero-paris-stage-acrobats.jpg` from the producer's My Art, My
+  Voice master (external drive), rights `user-supplied-local-source`.
+- Gates: full `197/197`, fresh build, design-contract audit pass; Playwright
+  desktop 1440 / mobile 390 / reduced-motion checks pass (H.264 playback
+  verified with VP9 stand-ins because the sandbox Chromium lacks H.264).
+- Open items: (1) the film's music is the code-generated placeholder; replace
+  with the producer's Artlist track and re-encode `hsin-hsin-yuan-promo-30s.mp4`;
+  (2) Dragon TV and Screenhouse marks are illegible at logo-wall size;
+  (3) empty Official-page thumbnail placeholders; (4) external review not yet run.
+- Exact next action: push the branch (producer's machine holds Git credentials),
+  then create the standing-authorized Preview Shareable Link for review.
 
 ## Current Bounded Package — Identity Profile Logo Presentation
 
