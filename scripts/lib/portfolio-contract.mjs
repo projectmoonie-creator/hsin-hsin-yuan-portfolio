@@ -540,14 +540,60 @@ function validateFeaturedReel(source) {
   }
 }
 
+export const HERO_REEL_MODES = Object.freeze(["after-load"]);
+
+function requireHeroReelText(value, label) {
+  if (typeof value !== "string" || !value.trim()) throw new Error(`${label} must be a non-empty string`);
+}
+
+function requireHeroReelAsset(asset, label, extraFields = []) {
+  requireObject(asset, label);
+  rejectUnknownFields(asset, ["src", "width", "height", ...extraFields], label);
+  if (!/^\/assets\/hero-reel\/[a-z0-9-]+\.mp4$/.test(String(asset.src))) {
+    throw new Error(`${label} src must be a local /assets/hero-reel/ MP4`);
+  }
+  for (const field of ["width", "height"]) {
+    if (!Number.isInteger(asset[field]) || asset[field] <= 0) {
+      throw new Error(`${label} ${field} must be a positive integer`);
+    }
+  }
+}
+
+export function normalizeHeroReel(reel) {
+  const kind = "HeroMedia reel";
+  requireObject(reel, kind);
+  rejectUnknownFields(reel, ["mode", "desktop", "mobile", "film", "rightsStatus"], kind);
+  for (const field of ["mode", "desktop", "mobile", "film", "rightsStatus"]) requireField(reel, field, kind);
+  if (!HERO_REEL_MODES.includes(reel.mode)) {
+    throw new Error(`${kind} mode must be one of: ${HERO_REEL_MODES.join(", ")}`);
+  }
+  requireHeroReelAsset(reel.desktop, `${kind} desktop`);
+  requireHeroReelAsset(reel.mobile, `${kind} mobile`, ["media"]);
+  if (reel.mobile.media !== "(max-width: 820px)") {
+    throw new Error(`${kind} mobile media must be (max-width: 820px)`);
+  }
+  if (reel.mobile.width >= reel.desktop.width
+    || reel.mobile.width * reel.desktop.height !== reel.mobile.height * reel.desktop.width) {
+    throw new Error(`${kind} mobile must be a smaller matching-aspect variant`);
+  }
+  requireHeroReelAsset(reel.film, `${kind} film`, ["label", "title"]);
+  for (const field of ["label", "title"]) {
+    requireObject(reel.film[field], `${kind} film ${field}`);
+    for (const lang of ["en", "zh"]) requireHeroReelText(reel.film[field][lang], `${kind} film ${field} ${lang}`);
+  }
+  requireHeroReelText(reel.rightsStatus, `${kind} rightsStatus`);
+  return reel;
+}
+
 export function normalizeHeroMedia(source) {
   const kind = "HeroMedia";
   requireObject(source, kind);
   rejectUnknownFields(
     source,
-    ["id", "src", "alt", "dimensions", "focalPoint", "motion", "motionProfile", "sourceSha256", "delivery", "rightsStatus"],
+    ["id", "src", "alt", "dimensions", "focalPoint", "motion", "motionProfile", "sourceSha256", "delivery", "rightsStatus", "reel"],
     kind,
   );
+  const reel = Object.hasOwn(source, "reel") ? normalizeHeroReel(source.reel) : null;
   for (const field of ["id", "src", "alt", "dimensions", "focalPoint", "motion", "sourceSha256", "delivery"]) {
     requireField(source, field, kind);
   }
@@ -673,6 +719,14 @@ export function normalizeHeroMedia(source) {
     motionProfile: { ...motionProfile },
     delivery: deriveHeroDelivery({ src: source.src, delivery: source.delivery }),
   };
+  if (reel) {
+    publicFields.reel = {
+      mode: reel.mode,
+      desktop: { ...reel.desktop },
+      mobile: { ...reel.mobile },
+      film: { ...reel.film, label: { ...reel.film.label }, title: { ...reel.film.title } },
+    };
+  }
   return freezeDeep({
     ...publicFields,
     rightsStatus: source.rightsStatus,
@@ -681,6 +735,7 @@ export function normalizeHeroMedia(source) {
       public: publicFields,
       evidence: {
         rightsStatus: source.rightsStatus,
+        ...(reel ? { reelRightsStatus: reel.rightsStatus } : {}),
         delivery: {
           sourceSha256: source.sourceSha256,
           formats: Object.fromEntries(

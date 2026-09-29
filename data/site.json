@@ -1,19 +1,19 @@
 {
   "heroMedia": {
     "id": "site.hero",
-    "src": "/assets/portfolio/hsin-working-white-space.jpg",
+    "src": "/assets/portfolio/hero-paris-stage-acrobats.jpg",
     "alt": {
-      "en": "Hsin-Hsin Yuan working on a laptop in a bright white studio",
-      "zh": "袁欣欣坐在明亮的白色工作室裡使用筆記型電腦"
+      "en": "Acrobats form a human pyramid on stage at the Taiwan Pavilion in Paris, from My Art, My Voice",
+      "zh": "《My Art, My Voice》巴黎台灣館舞台上，特技演員疊出人形金字塔"
     },
     "dimensions": {"width": 1280, "height": 960},
     "focalPoint": {
-      "wide": {"x": 0.38, "y": 0.78},
-      "stacked": {"x": 0.38, "y": 0.77},
-      "mobile": {"x": 0.38, "y": 0.78}
+      "wide": {"x": 0.5, "y": 0.45},
+      "stacked": {"x": 0.5, "y": 0.42},
+      "mobile": {"x": 0.5, "y": 0.45}
     },
     "motion": "slow-push",
-    "sourceSha256": "dadc009a2a204581bdecd9b4ea90c18c054adeef03be33e6e9fabce7619f5ba2",
+    "sourceSha256": "88c836aaf5611de60f4fed8c973a6adc8739c1f211e2d75c699e684a01502ec2",
     "delivery": {
       "directory": "/assets/portfolio/hero",
       "formats": {
@@ -36,7 +36,20 @@
         }
       }
     },
-    "rightsStatus": "user-supplied-local-source"
+    "rightsStatus": "user-supplied-local-source",
+    "reel": {
+      "mode": "after-load",
+      "desktop": {"src": "/assets/hero-reel/hero-reel-1280.mp4", "width": 1280, "height": 960},
+      "mobile": {"src": "/assets/hero-reel/hero-reel-720.mp4", "width": 720, "height": 540, "media": "(max-width: 820px)"},
+      "film": {
+        "src": "/assets/hero-reel/hsin-hsin-yuan-promo-30s.mp4",
+        "width": 1280,
+        "height": 720,
+        "label": {"en": "Play with sound", "zh": "有聲播放"},
+        "title": {"en": "Portfolio film, 30 seconds", "zh": "作品集影片（30 秒）"}
+      },
+      "rightsStatus": "user-owned-work-excerpts"
+    }
   },
   "identityProfiles": [
     {

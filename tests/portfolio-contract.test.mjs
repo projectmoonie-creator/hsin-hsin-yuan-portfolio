@@ -152,7 +152,7 @@ function featured(overrides = {}) {
 function heroMedia(overrides = {}) {
   return {
     id: "site.hero",
-    src: "/assets/portfolio/hsin-working-white-space.jpg",
+    src: "/assets/portfolio/hero-paris-stage-acrobats.jpg",
     alt: localized(
       "Hsin-Hsin Yuan working on a laptop in a bright white studio",
       "袁欣欣在明亮的白色工作空間使用筆記型電腦",
@@ -199,7 +199,7 @@ test("HeroMedia normalization freezes one public contract and keeps rights evide
   const { delivery, ...publicWithoutDelivery } = normalized.contract.public;
   assert.deepEqual(publicWithoutDelivery, {
     id: "site.hero",
-    src: "/assets/portfolio/hsin-working-white-space.jpg",
+    src: "/assets/portfolio/hero-paris-stage-acrobats.jpg",
     alt: localized(
       "Hsin-Hsin Yuan working on a laptop in a bright white studio",
       "袁欣欣在明亮的白色工作空間使用筆記型電腦",
@@ -265,13 +265,13 @@ test("HeroMedia derives one immutable responsive delivery contract from the cano
   }));
 
   assert.equal(normalized.contract.public.delivery.profiles.mobile.sources.avif.srcset,
-    "/assets/portfolio/hero/hsin-working-white-space-640.avif 640w, /assets/portfolio/hero/hsin-working-white-space-960.avif 960w");
+    "/assets/portfolio/hero/hero-paris-stage-acrobats-640.avif 640w, /assets/portfolio/hero/hero-paris-stage-acrobats-960.avif 960w");
   assert.equal(normalized.contract.public.delivery.profiles.desktop.sources.webp.srcset,
-    "/assets/portfolio/hero/hsin-working-white-space-960.webp 960w, /assets/portfolio/hero/hsin-working-white-space-1440.webp 1440w, /assets/portfolio/hero/hsin-working-white-space-1920.webp 1920w");
+    "/assets/portfolio/hero/hero-paris-stage-acrobats-960.webp 960w, /assets/portfolio/hero/hero-paris-stage-acrobats-1440.webp 1440w, /assets/portfolio/hero/hero-paris-stage-acrobats-1920.webp 1920w");
   assert.equal(normalized.contract.public.delivery.profiles.mobile.preload.href,
-    "/assets/portfolio/hero/hsin-working-white-space-960.avif");
+    "/assets/portfolio/hero/hero-paris-stage-acrobats-960.avif");
   assert.equal(normalized.contract.public.delivery.profiles.desktop.preload.href,
-    "/assets/portfolio/hero/hsin-working-white-space-1920.avif");
+    "/assets/portfolio/hero/hero-paris-stage-acrobats-1920.avif");
   assert.deepEqual(normalized.contract.evidence.delivery, {
     sourceSha256: "756c072edb8f760718d903b8bd5cfc9e53a343efec69bc2821b78e3043f67bac",
     formats: {

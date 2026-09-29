@@ -1,95 +1,95 @@
 {
   "schemaVersion": 1,
   "source": {
-    "src": "/assets/portfolio/hsin-working-white-space.jpg",
-    "sha256": "dadc009a2a204581bdecd9b4ea90c18c054adeef03be33e6e9fabce7619f5ba2",
+    "src": "/assets/portfolio/hero-paris-stage-acrobats.jpg",
+    "sha256": "88c836aaf5611de60f4fed8c973a6adc8739c1f211e2d75c699e684a01502ec2",
     "dimensions": {
       "width": 1280,
       "height": 960
     }
   },
-  "recipeSha256": "783bfa6be3d50d35b84f5d1bde82657ea525b3271a02db414084fa75468d80ce",
+  "recipeSha256": "a31aa6946d10fbe40891c301a712505079348a69fd89fdc742b06f78a9e3574e",
   "derivatives": [
     {
-      "src": "/assets/portfolio/hero/hsin-working-white-space-640.avif",
+      "src": "/assets/portfolio/hero/hero-paris-stage-acrobats-640.avif",
       "width": 640,
       "height": 480,
       "format": "avif",
       "codecName": "av1",
-      "bytes": 3293,
-      "sha256": "6760b5ac33c2c07e14f404241ddcd07cc2042f38c2e5a12f3b1e45d001f42632"
+      "bytes": 5920,
+      "sha256": "60b56c0ca28063adf4e57264d42eae0996b8f90c0199fd9f39baad3dfc852bde"
     },
     {
-      "src": "/assets/portfolio/hero/hsin-working-white-space-640.webp",
+      "src": "/assets/portfolio/hero/hero-paris-stage-acrobats-640.webp",
       "width": 640,
       "height": 480,
       "format": "webp",
       "codecName": "webp",
-      "bytes": 7622,
-      "sha256": "ed2841858ce5d70704f2d6b2602af3381e62cbaa0e3b5d046705c53502299886"
+      "bytes": 17830,
+      "sha256": "882a46de55a6da9fd0a2e3b178da47ac3013367ee6fcbe8b226612782f1f7ff5"
     },
     {
-      "src": "/assets/portfolio/hero/hsin-working-white-space-640.jpg",
+      "src": "/assets/portfolio/hero/hero-paris-stage-acrobats-640.jpg",
       "width": 640,
       "height": 480,
       "format": "jpeg",
       "codecName": "mjpeg",
-      "bytes": 11195,
-      "sha256": "4488f8192f6782c00f92a2026f7d0f65a13ce64c2838b0e403873b5e6695a185"
+      "bytes": 20448,
+      "sha256": "012987a4e992df8bcc612d20f34cbf19fe365f2e5bb38829215d6d77e2d4f1e2"
     },
     {
-      "src": "/assets/portfolio/hero/hsin-working-white-space-960.avif",
+      "src": "/assets/portfolio/hero/hero-paris-stage-acrobats-960.avif",
       "width": 960,
       "height": 720,
       "format": "avif",
       "codecName": "av1",
-      "bytes": 5867,
-      "sha256": "eb755ccc21e56ab3daeb14881132cd2ed5437d45010a68c96cada16a0f55a0d5"
+      "bytes": 8420,
+      "sha256": "008cf524540d828573ef5485f5ab7b0b156eedce3fa20f2ff4b4e6322965a237"
     },
     {
-      "src": "/assets/portfolio/hero/hsin-working-white-space-960.webp",
+      "src": "/assets/portfolio/hero/hero-paris-stage-acrobats-960.webp",
       "width": 960,
       "height": 720,
       "format": "webp",
       "codecName": "webp",
-      "bytes": 14830,
-      "sha256": "e7d3eed63d9270108e27af6ef33a9e423bbb01ab4ff16cea4dd620c9d79c34e1"
+      "bytes": 28730,
+      "sha256": "a8700d9962298cb11bda4df11872191ac5cd567c870e9e35f39513249afa22d7"
     },
     {
-      "src": "/assets/portfolio/hero/hsin-working-white-space-960.jpg",
+      "src": "/assets/portfolio/hero/hero-paris-stage-acrobats-960.jpg",
       "width": 960,
       "height": 720,
       "format": "jpeg",
       "codecName": "mjpeg",
-      "bytes": 21726,
-      "sha256": "916024ba6f145b0bb74da2497d467fcaad979be56a418f829c623d6fc3bf5891"
+      "bytes": 34128,
+      "sha256": "abd3ffb838e0c67d81755f7e333e66017492965eb8f9c9aaca7d3b02331404f0"
     },
     {
-      "src": "/assets/portfolio/hero/hsin-working-white-space-1280.avif",
+      "src": "/assets/portfolio/hero/hero-paris-stage-acrobats-1280.avif",
       "width": 1280,
       "height": 960,
       "format": "avif",
       "codecName": "av1",
-      "bytes": 9112,
-      "sha256": "62cf891369bb4db03a4d4d71ecfdb80b17b21d49b6304b18cb40ddbf06269e08"
+      "bytes": 10957,
+      "sha256": "689939499a0f1bf0d87d4f5ec60042d951f5fa2140b5c88c084076c739bc42a2"
     },
     {
-      "src": "/assets/portfolio/hero/hsin-working-white-space-1280.webp",
+      "src": "/assets/portfolio/hero/hero-paris-stage-acrobats-1280.webp",
       "width": 1280,
       "height": 960,
       "format": "webp",
       "codecName": "webp",
-      "bytes": 24390,
-      "sha256": "eb3d1b9c834133d0d51f9e3ecafe53c206c3244b3eb6598f1d95c622c6b8b753"
+      "bytes": 42008,
+      "sha256": "f41fe17f4a8a15e5cdfc48c8074f735502ceb1b52f8a72c76b7013bda72d2db8"
     },
     {
-      "src": "/assets/portfolio/hero/hsin-working-white-space-1280.jpg",
+      "src": "/assets/portfolio/hero/hero-paris-stage-acrobats-1280.jpg",
       "width": 1280,
       "height": 960,
       "format": "jpeg",
       "codecName": "mjpeg",
-      "bytes": 34673,
-      "sha256": "73b040542f1ca4412e4d366c54af8e6e6b1c3ea05f3b3a26e8c0f7dc299456e0"
+      "bytes": 50407,
+      "sha256": "ff8e6a287f3daf786e4cf63ae4fe46cd0b8ed2da52d175b3c2317d2c59f202d7"
     }
   ]
 }

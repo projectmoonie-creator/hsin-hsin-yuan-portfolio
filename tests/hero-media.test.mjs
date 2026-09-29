@@ -90,7 +90,7 @@ test("JPEG sanitizer removes private metadata segments without changing image da
 
 test("canonical public Hero JPEG contains no private metadata payload", () => {
   const hero = readFileSync(
-    join(root, "public/assets/portfolio/hsin-working-white-space.jpg"),
+    join(root, "public/assets/portfolio/hero-paris-stage-acrobats.jpg"),
   );
   assert.doesNotThrow(() => assertPublicJpegMetadataSafe(hero));
 });

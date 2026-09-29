@@ -291,8 +291,23 @@ Work Press and global Press are different schemas.
   dimensions, localized alt, responsive AVIF/WebP/JPEG sources, media-matched
   high-priority AVIF preloads, and a `transform`-only slow push. Reduced-motion
   output is completely static. The Figma SVG continues to consume the same
-  canonical source and shows its static starting crop. Hero has no Play
-  control, video, hover action, or keyboard target.
+  canonical source and shows its static starting crop.
+- Variant `hero-reel` (approved by the producer 2026-09-29): an optional
+  `heroMedia.reel` record adds one silent, muted, looped, inline, `preload="none"`,
+  `aria-hidden` 4:3 video over the Hero still. The runtime assigns its source only
+  after the Hero image has loaded, picks the 720px mobile file at `820px` and
+  below, reveals it only on `playing`, and pauses it offscreen, on hidden pages,
+  and on `pagehide`. Reduced motion, Save-Data, and 2G keep the static still; no
+  JavaScript keeps the still and hides the film control. The Hero's only
+  keyboard target is one "Play with sound" button that opens a native `<dialog>`
+  with the 30-second portfolio film (loaded on click, `controls`, sound);
+  closing pauses the film, resumes the loop, and returns focus to the button.
+  Rollback: delete `heroMedia.reel`; output returns to the still-only Hero.
+- Timecode HUD (approved 2026-09-29): one fixed, decorative, `aria-hidden`,
+  pointer-transparent HUD maps page scroll to a 2'30" 24fps sequence timecode,
+  names the current section from `data-tc-label`, and draws a playhead with
+  section markers. It hides the clip name at `820px` and below and never
+  animates its REC dot under reduced motion. Without JavaScript it stays hidden.
 - To replace the Hero, first prepare a local JPEG, then run
   `npm run hero:sanitize -- --input SOURCE_JPEG --output public/assets/portfolio/OUTPUT.jpg`.
   Update the one HeroMedia source path, source SHA-256, localized alt, intrinsic

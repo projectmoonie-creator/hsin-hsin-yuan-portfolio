@@ -743,7 +743,7 @@ test("global press notes render as a low-priority text-only section after Archiv
   const pressPosition = en.indexOf('class="section press-notes-section"');
   const contactPosition = en.indexOf('class="section contact"');
   const pressSection = en.match(
-    /<section class="section press-notes-section">[\s\S]*?<\/section>/,
+    /<section class="section press-notes-section" data-tc-label="PRESS">[\s\S]*?<\/section>/,
   )?.[0];
 
   assert.ok(archivePosition >= 0 && pressPosition > archivePosition);
@@ -975,7 +975,7 @@ test("archive renders five equal cards with one 40/60 contract", () => {
   const works = loadWorks(join(root, "content/works"));
   const html = renderPage({ lang: "en", site, works });
   const archiveMarkup = html.match(
-    /<section class="section archive-section">[\s\S]*?<div class="archive-chronology">[\s\S]*?<\/section>/,
+    /<section class="section archive-section" data-tc-label="ARCHIVE">[\s\S]*?<div class="archive-chronology">[\s\S]*?<\/section>/,
   )?.[0];
 
   assert.ok(archiveMarkup, "Archive section renders");
@@ -1005,7 +1005,7 @@ test("archive drama cards keep trailer viewing and public credit proof separate"
   const works = loadWorks(join(root, "content/works"));
   const html = renderPage({ lang: "en", site, works });
   const archiveMarkup = html.match(
-    /<section class="section archive-section">[\s\S]*?<div class="archive-chronology">[\s\S]*?<\/section>/,
+    /<section class="section archive-section" data-tc-label="ARCHIVE">[\s\S]*?<div class="archive-chronology">[\s\S]*?<\/section>/,
   )?.[0];
 
   assert.ok(archiveMarkup, "Archive section renders");
@@ -1350,23 +1350,23 @@ test("renderPage creates bilingual page with scroll-stack works and video fallba
   assert.match(html, /Arts <span class="role-slash">\/<\/span> Culture <span class="role-slash">\/<\/span> Technology/);
   assert.doesNotMatch(html, /<div class="hero-roles">.*AI-Language Creative.*<\/div>/s);
   assert.equal(site.site.heroMedia.contract.kind, "hero-media");
-  assert.match(html, /<link rel="preload" as="image" type="image\/avif" href="\/assets\/portfolio\/hero\/hsin-working-white-space-960\.avif" imagesrcset="[^"]*640\.avif 640w, [^"]*960\.avif 960w" imagesizes="90vw" media="\(max-width: 820px\)" fetchpriority="high">/);
-  assert.match(html, /<link rel="preload" as="image" type="image\/avif" href="\/assets\/portfolio\/hero\/hsin-working-white-space-1280\.avif" imagesrcset="[^"]*960\.avif 960w, [^"]*1280\.avif 1280w" imagesizes="\(min-width: 1281px\) 47vw, 90vw" media="\(min-width: 821px\)" fetchpriority="high">/);
+  assert.match(html, /<link rel="preload" as="image" type="image\/avif" href="\/assets\/portfolio\/hero\/hero-paris-stage-acrobats-960\.avif" imagesrcset="[^"]*640\.avif 640w, [^"]*960\.avif 960w" imagesizes="90vw" media="\(max-width: 820px\)" fetchpriority="high">/);
+  assert.match(html, /<link rel="preload" as="image" type="image\/avif" href="\/assets\/portfolio\/hero\/hero-paris-stage-acrobats-1280\.avif" imagesrcset="[^"]*960\.avif 960w, [^"]*1280\.avif 1280w" imagesizes="\(min-width: 1281px\) 47vw, 90vw" media="\(min-width: 821px\)" fetchpriority="high">/);
   assert.match(html, /<div class="hero-media hero-media--slow-push"[^>]*data-hero-media-id="site\.hero"/);
   assert.match(html, /<picture class="hero-media-picture">/);
   assert.match(html, /<source type="image\/avif" media="\(max-width: 820px\)" srcset="[^"]*640\.avif 640w, [^"]*960\.avif 960w" sizes="90vw">/);
   assert.match(html, /<source type="image\/webp" media="\(min-width: 821px\)" srcset="[^"]*960\.webp 960w, [^"]*1280\.webp 1280w" sizes="\(min-width: 1281px\) 47vw, 90vw">/);
   assert.match(html, /<source type="image\/jpeg" media="\(max-width: 820px\)" srcset="[^"]*640\.jpg 640w, [^"]*960\.jpg 960w" sizes="90vw">/);
-  assert.match(html, /<img class="hero-media-image" src="\/assets\/portfolio\/hsin-working-white-space\.jpg" width="1280" height="960" alt="Hsin-Hsin Yuan working on a laptop in a bright white studio" loading="eager" decoding="sync" fetchpriority="high">/);
+  assert.match(html, /<img class="hero-media-image" src="\/assets\/portfolio\/hero-paris-stage-acrobats\.jpg" width="1280" height="960" alt="Acrobats form a human pyramid on stage at the Taiwan Pavilion in Paris, from My Art, My Voice" loading="eager" decoding="sync" fetchpriority="high">/);
   assert.doesNotMatch(html, /id="showreel"/);
-  assert.match(zhHtml, /alt="袁欣欣坐在明亮的白色工作室裡使用筆記型電腦"/);
+  assert.match(zhHtml, /alt="《My Art, My Voice》巴黎台灣館舞台上，特技演員疊出人形金字塔"/);
   assert.doesNotMatch(html, /class="hero-media[^>]*role="img"|class="hero-media[^>]*aria-label=/);
   assert.match(html, /data-hero-width="1280" data-hero-height="960"/);
   assert.match(html, /data-hero-motion="slow-push"/);
   assert.doesNotMatch(html, /--hero-image:/);
-  assert.match(html, /--hero-wide-x: 38%; --hero-wide-y: 78%/);
-  assert.match(html, /--hero-stacked-x: 38%; --hero-stacked-y: 77%/);
-  assert.match(html, /--hero-mobile-x: 38%; --hero-mobile-y: 78%/);
+  assert.match(html, /--hero-wide-x: 50%; --hero-wide-y: 45%/);
+  assert.match(html, /--hero-stacked-x: 50%; --hero-stacked-y: 42%/);
+  assert.match(html, /--hero-mobile-x: 50%; --hero-mobile-y: 45%/);
   assert.match(html, /--hero-motion-start-scale: 120%; --hero-motion-end-scale: 126%/);
   assert.doesNotMatch(html, /light-beam-layer|light-beam-right|ambient-canvas/);
   assert.doesNotMatch(html, /hero-showreel-video|data-showreel-video|data-showreel-play/);
@@ -1708,7 +1708,7 @@ test("archive and Design remove redundant copy without losing credit", () => {
     /<article class="work-panel work-panel-wide-media" id="interior-spatial-brand-films">[\s\S]*?<\/article>/,
   )?.[0];
   const archiveSection = en.match(
-    /<section class="section archive-section">[\s\S]*?<\/section>/,
+    /<section class="section archive-section" data-tc-label="ARCHIVE">[\s\S]*?<\/section>/,
   )?.[0];
 
   assert.equal("archiveSubcopy" in loaded.site.en, false);
@@ -1876,7 +1876,7 @@ test("build generates English, Chinese, CSS, and JS assets", () => {
   assert.match(css, /@media \(max-width: 1280px\) \{\n  \.hero \{\n    grid-template-columns: 1fr;/);
   assert.doesNotMatch(css, /\.impact-grid/);
   assert.doesNotMatch(css, /\.impact-item/);
-  assert.doesNotMatch(css, /url\(\"\/assets\/portfolio\/hsin-working-white-space\.jpg\"\)/);
+  assert.doesNotMatch(css, /url\(\"\/assets\/portfolio\/hero-paris-stage-acrobats\.jpg\"\)/);
   assert.doesNotMatch(css, /var\(--hero-image\)/);
   assert.match(css, /\.hero-media-picture \{[^}]*inset: 0;[^}]*position: absolute;[^}]*\}/);
   assert.match(css, /\.hero-media-image \{[^}]*height: var\(--hero-static-scale\);[^}]*left: var\(--hero-active-x\);[^}]*max-width: none;[^}]*position: absolute;[^}]*top: var\(--hero-active-y\);[^}]*width: auto;[^}]*\}/);

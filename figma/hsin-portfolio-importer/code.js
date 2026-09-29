@@ -27,9 +27,9 @@ const COPY = {
 };
 
 const ASSETS = {
-  hero: "/assets/portfolio/hsin-working-white-space.jpg",
+  hero: "/assets/portfolio/hero-paris-stage-acrobats.jpg",
   myArt: "/assets/portfolio/my-art-my-voice-performance-2.jpg",
-  tech: "/assets/portfolio/hsin-working-white-space.jpg",
+  tech: "/assets/portfolio/hero-paris-stage-acrobats.jpg",
   taiwanplus: "/assets/logos/taiwanplus.svg",
 };
 

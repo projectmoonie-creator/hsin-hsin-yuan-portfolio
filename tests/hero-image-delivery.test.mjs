@@ -20,12 +20,12 @@ test("Hero delivery helper derives responsive candidates from the canonical sour
   });
 
   assert.equal(delivery.profiles.mobile.sources.avif.srcset,
-    "/assets/portfolio/hero/hsin-working-white-space-640.avif 640w, /assets/portfolio/hero/hsin-working-white-space-960.avif 960w");
+    "/assets/portfolio/hero/hero-paris-stage-acrobats-640.avif 640w, /assets/portfolio/hero/hero-paris-stage-acrobats-960.avif 960w");
   assert.equal(delivery.profiles.desktop.sources.jpeg.srcset,
-    "/assets/portfolio/hero/hsin-working-white-space-960.jpg 960w, /assets/portfolio/hero/hsin-working-white-space-1280.jpg 1280w");
+    "/assets/portfolio/hero/hero-paris-stage-acrobats-960.jpg 960w, /assets/portfolio/hero/hero-paris-stage-acrobats-1280.jpg 1280w");
   assert.deepEqual(delivery.profiles.mobile.preload, {
-    href: "/assets/portfolio/hero/hsin-working-white-space-960.avif",
-    srcset: "/assets/portfolio/hero/hsin-working-white-space-640.avif 640w, /assets/portfolio/hero/hsin-working-white-space-960.avif 960w",
+    href: "/assets/portfolio/hero/hero-paris-stage-acrobats-960.avif",
+    srcset: "/assets/portfolio/hero/hero-paris-stage-acrobats-640.avif 640w, /assets/portfolio/hero/hero-paris-stage-acrobats-960.avif 960w",
     sizes: "90vw",
     media: "(max-width: 820px)",
     type: "image/avif",
@@ -39,7 +39,7 @@ test("canonical Hero source hash and generated derivative formats are verified",
   const sourcePath = join(root, "public", rawSite.heroMedia.src.slice(1));
   const sourceHash = createHash("sha256").update(readFileSync(sourcePath)).digest("hex");
   assert.equal(rawSite.heroMedia.sourceSha256,
-    "dadc009a2a204581bdecd9b4ea90c18c054adeef03be33e6e9fabce7619f5ba2");
+    "88c836aaf5611de60f4fed8c973a6adc8739c1f211e2d75c699e684a01502ec2");
   assert.deepEqual(rawSite.heroMedia.dimensions, { width: 1280, height: 960 });
   assert.equal(sourceHash, rawSite.heroMedia.sourceSha256);
 

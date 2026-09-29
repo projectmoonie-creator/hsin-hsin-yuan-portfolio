@@ -29,6 +29,9 @@ const ASSET_VERSION = createHash("sha256")
   .update(readFileSync(join(root, "src/styles.css")))
   .update(readFileSync(join(root, "src/main.js")))
   .update(readFileSync(join(root, "src/archive-reel-selection.js")))
+  .update(readFileSync(join(root, "src/hero-reel.js")))
+  .update(readFileSync(join(root, "src/timeline-hud.js")))
+  .update(readFileSync(join(root, "src/site-motion.js")))
   .digest("hex")
   .slice(0, 12);
 
@@ -204,7 +207,18 @@ export function renderHeroMedia({ heroMedia, lang }) {
     )
   ).join("");
 
-  return `<div class="hero-media hero-media--${escapeHtml(media.motion)}" data-hero-media-id="${escapeHtml(media.id)}" data-hero-width="${media.dimensions.width}" data-hero-height="${media.dimensions.height}" data-hero-motion="${escapeHtml(media.motion)}" style="${style}"><picture class="hero-media-picture">${sources}<img class="hero-media-image" src="${escapeHtml(media.src)}" width="${media.dimensions.width}" height="${media.dimensions.height}" alt="${escapeHtml(media.alt[lang])}" loading="eager" decoding="sync" fetchpriority="high"></picture></div>`;
+  const reel = media.reel;
+  const reelMarkup = reel
+    ? `<video class="hero-reel" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-hero-reel-mode="${escapeHtml(reel.mode)}" data-hero-reel-desktop="${escapeHtml(reel.desktop.src)}" data-hero-reel-mobile="${escapeHtml(reel.mobile.src)}" data-hero-reel-mobile-media="${escapeHtml(reel.mobile.media)}" width="${reel.desktop.width}" height="${reel.desktop.height}"></video>`
+    : "";
+  const filmButton = reel
+    ? `<button type="button" class="hero-film-button" data-hero-film-open aria-haspopup="dialog"><svg class="hero-film-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M4 2.5v11l9-5.5z" fill="currentColor"/></svg><span>${escapeHtml(reel.film.label[lang])}</span></button>`
+    : "";
+  const filmDialog = reel
+    ? `<dialog class="hero-film-dialog" aria-label="${escapeHtml(reel.film.title[lang])}"><div class="hero-film-frame"><video class="hero-film-video" controls playsinline preload="none" data-hero-film-src="${escapeHtml(reel.film.src)}" width="${reel.film.width}" height="${reel.film.height}"></video><button type="button" class="hero-film-close" data-hero-film-close aria-label="${lang === "zh" ? "關閉" : "Close"}"><span aria-hidden="true">×</span></button></div></dialog>`
+    : "";
+
+  return `<div class="hero-media hero-media--${escapeHtml(media.motion)}" data-hero-media-id="${escapeHtml(media.id)}" data-hero-width="${media.dimensions.width}" data-hero-height="${media.dimensions.height}" data-hero-motion="${escapeHtml(media.motion)}" style="${style}"><picture class="hero-media-picture">${sources}<img class="hero-media-image" src="${escapeHtml(media.src)}" width="${media.dimensions.width}" height="${media.dimensions.height}" alt="${escapeHtml(media.alt[lang])}" loading="eager" decoding="sync" fetchpriority="high"></picture>${reelMarkup}${filmButton}</div>${filmDialog}`;
 }
 
 function otherLang(lang) {
@@ -490,7 +504,7 @@ function renderWatchLoop(works, lang, copy) {
   if (!watchableWorks.length) return "";
 
   return `
-    <section class="section watch-loop-section watch-loop" data-watch-loop data-speed="34" aria-label="${escapeHtml(copy.watchShelfAria)}">
+    <section class="section watch-loop-section watch-loop" data-tc-label="REELS" data-watch-loop data-speed="34" aria-label="${escapeHtml(copy.watchShelfAria)}">
       <div class="watch-loop-frame">
         <div class="watch-loop-viewport">
           <div class="watch-loop-track" data-watch-loop-track>
@@ -606,7 +620,7 @@ function renderPressNotes(items = [], lang, copy) {
     .join("");
 
   return `
-    <section class="section press-notes-section">
+    <section class="section press-notes-section" data-tc-label="PRESS">
       <div class="press-notes-layout">
         <div class="press-notes-intro">
           <h2 class="section-title">${escapeHtml(copy.pressNotesTitle)}</h2>
@@ -902,6 +916,7 @@ export function renderPage({ lang, site, works }) {
     ${renderStudioCueBootstrap()}
     <link rel="stylesheet" href="/styles.css?v=${ASSET_VERSION}">
     <script type="module" src="/main.js?v=${ASSET_VERSION}"></script>
+    <script type="module" src="/site-motion.js?v=${ASSET_VERSION}"></script>
   </head>
   <body>
     <div class="site-shell">
@@ -914,7 +929,7 @@ export function renderPage({ lang, site, works }) {
       </header>
 
       <main>
-        <section class="hero">
+        <section class="hero" data-tc-label="HERO">
           ${renderHeroMedia({ heroMedia, lang })}
           <div class="hero-content">
             <p class="eyebrow">${escapeHtml(copy.heroEyebrow)}</p>
@@ -924,14 +939,14 @@ export function renderPage({ lang, site, works }) {
           </div>
         </section>
 
-        <section class="section collab-section collab-section-early">
+        <section class="section collab-section collab-section-early" data-tc-label="PLATFORMS">
           <h2 class="section-title">${escapeHtml(copy.collabTitle)}</h2>
           <div class="collab-grid">${collaborations}</div>
         </section>
 
         ${renderWatchLoop(works, lang, copy)}
 
-        <section class="section available-section" id="available">
+        <section class="section available-section" id="available" data-tc-label="SERVICES">
           <div class="available-simple">
             <h2 class="section-title">${escapeHtml(copy.availabilityLabel)}</h2>
             <div class="section-intro">
@@ -943,7 +958,7 @@ export function renderPage({ lang, site, works }) {
           </div>
         </section>
 
-        <section class="section works-section" id="works">
+        <section class="section works-section" id="works" data-tc-label="WORKS">
           <div class="works-head">
             <h2 class="section-title">${escapeHtml(copy.worksLabel)}</h2>
             ${copy.worksHint ? `<div class="works-hint">${escapeHtml(copy.worksHint)}</div>` : ""}
@@ -953,7 +968,7 @@ export function renderPage({ lang, site, works }) {
           </div>
         </section>
 
-        <section class="section archive-section">
+        <section class="section archive-section" data-tc-label="ARCHIVE">
           <div class="section-intro">
             <h2 class="section-title">${escapeHtml(copy.archiveTitle)}</h2>
             ${copy.archiveSubcopy ? `<p>${escapeHtml(copy.archiveSubcopy)}</p>` : ""}
@@ -963,7 +978,7 @@ export function renderPage({ lang, site, works }) {
 
         ${renderPressNotes(site.press, lang, copy)}
 
-        <section class="section contact" id="contact">
+        <section class="section contact" id="contact" data-tc-label="CONTACT">
           <div class="contact-content">
             ${renderContactHeading(copy)}
             <p>${escapeHtml(copy.contactSubcopy)}</p>
@@ -977,6 +992,7 @@ export function renderPage({ lang, site, works }) {
           </div>
         </section>
       </main>
+      <div class="timecode-hud" data-timecode-hud aria-hidden="true"><span class="timecode-hud-rec"></span><span class="timecode-hud-tc" data-timecode-value>00:00:00:00</span><span class="timecode-hud-clip" data-timecode-clip></span><span class="timecode-hud-track"><span class="timecode-hud-playhead" data-timecode-playhead></span></span></div>
 
     </div>
   </body>
@@ -1008,6 +1024,9 @@ function build() {
   cpSync(join(root, "src/styles.css"), join(dist, "styles.css"));
   cpSync(join(root, "src/main.js"), join(dist, "main.js"));
   cpSync(join(root, "src/archive-reel-selection.js"), join(dist, "archive-reel-selection.js"));
+  cpSync(join(root, "src/hero-reel.js"), join(dist, "hero-reel.js"));
+  cpSync(join(root, "src/timeline-hud.js"), join(dist, "timeline-hud.js"));
+  cpSync(join(root, "src/site-motion.js"), join(dist, "site-motion.js"));
 
   if (existsSync(join(root, "public"))) {
     cpSync(join(root, "public"), dist, { recursive: true });
