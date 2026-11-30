@@ -1,0 +1,573 @@
+- banner:
+  - link "PageSpeed Insights logo PageSpeed Insights":
+    - /url: ./
+    - img "PageSpeed Insights logo"
+    - generic: PageSpeed Insights
+  - button "Copy Link":
+    - generic: Copy Link
+  - generic: Docs
+  - link "Docs":
+    - /url: https://developers.google.com/speed/docs/insights/v5/about
+- generic: This site uses cookies from Google to deliver its services and to analyze traffic.
+- generic: Learn More.
+- link "Learn More.":
+  - /url: https://policies.google.com/technologies/cookies
+- button "Ok, Got it.":
+  - generic: Ok, Got it.
+- generic: Report from Dec 1, 2026, 1:01:23 AM
+- textbox:
+  - /placeholder: Enter a web page URL
+  - text: https://hsinhsinyuan.com/en/
+- paragraph: Enter a valid URL
+- button "Analyze":
+  - generic: Analyze
+- tablist:
+  - tab "Mobile" [selected]:
+    - generic: smartphone
+    - generic: Mobile
+  - tab "Desktop":
+    - generic: computer
+    - generic: Desktop
+- tabpanel "Mobile":
+  - generic: Discover what your real users are experiencing
+  - button "button":
+  - generic: No Data
+  - separator
+  - generic: Diagnose performance issues
+  - article:
+    - link "100 Performance":
+      - /url: "#performance"
+      - generic: "100"
+      - generic: Performance
+    - link "96 Accessibility":
+      - /url: "#accessibility"
+      - generic: "96"
+      - generic: Accessibility
+    - link "100 Best Practices":
+      - /url: "#best-practices"
+      - generic: "100"
+      - generic: Best Practices
+    - link "100 SEO":
+      - /url: "#seo"
+      - generic: "100"
+      - generic: SEO
+    - link "2/3 Agentic Browsing":
+      - /url: "#agentic-browsing"
+      - generic: 2/3
+      - generic: Agentic Browsing
+    - text: Values are estimated and may vary. The
+    - link "performance score is calculated":
+      - /url: https://developer.chrome.com/docs/lighthouse/performance/performance-scoring/?utm_source=lighthouse&utm_medium=lr
+    - text: directly from these metrics.
+    - link "See calculator.":
+      - /url: https://googlechrome.github.io/lighthouse/scorecalc/#FCP=905&LCP=981&TBT=0&CLS=0&SI=1019&TTI=988&device=mobile&version=13.6.0
+    - generic: 0–49
+    - generic: 50–89
+    - generic: 90–100
+    - img "Final Screenshot"
+    - checkbox "Toggle the display of metric descriptions"
+    - generic: Metrics
+    - generic: Expand view
+    - generic: First Contentful Paint
+    - generic: 0.9 s
+    - generic: Largest Contentful Paint
+    - generic: 1.0 s
+    - generic: Total Blocking Time
+    - generic: 0 ms
+    - generic: Cumulative Layout Shift
+    - generic: "0"
+    - generic: Speed Index
+    - generic: 1.0 s
+    - list:
+      - listitem: Captured at Dec 1, 2026, 1:01 AM GMT+8
+      - listitem: Emulated Moto G Power with Lighthouse 13.6.0
+      - listitem: Single page session
+      - listitem: Initial page load
+      - listitem: Slow 4G throttling
+      - listitem: Using HeadlessChromium 157.0.8103.38 with lr
+    - button "View Treemap"
+    - img "Screenshot"
+    - img "Screenshot"
+    - img "Screenshot"
+    - img "Screenshot"
+    - img "Screenshot"
+    - img "Screenshot"
+    - img "Screenshot"
+    - img "Screenshot"
+    - generic: "Show audits relevant to:"
+    - radio "All" [checked]
+    - generic: All
+    - radio "FCP"
+    - generic "First Contentful Paint": FCP
+    - radio "LCP"
+    - generic "Largest Contentful Paint": LCP
+    - generic: Insights
+    - generic "Render-blocking requests —Est savings of 120 ms":
+      - generic: Render-blocking requests
+      - text: —Est savings of 120 ms
+    - generic "Network dependency tree":
+      - generic: Network dependency tree
+    - generic "Use efficient cache lifetimes —Est savings of 1,180 KiB":
+      - generic: Use efficient cache lifetimes
+      - text: —Est savings of 1,180 KiB
+    - generic "Improve image delivery —Est savings of 433 KiB" [active]:
+      - generic: Improve image delivery
+      - text: —Est savings of 433 KiB
+    - text: Reducing the download time of images can improve the perceived load time of the page and LCP.
+    - link "Learn more about optimizing image size":
+      - /url: https://developer.chrome.com/docs/performance/insights/image-delivery?utm_source=lighthouse&utm_medium=lr
+    - text: .
+    - generic "Relevant to Largest Contentful Paint": LCP
+    - generic "Relevant to First Contentful Paint": FCP
+    - generic "This audit does not contribute to the overall category score.": Unscored
+    - table:
+      - rowgroup:
+        - row "URL Resource Size Est Savings":
+          - columnheader
+          - columnheader "URL":
+            - generic: URL
+          - columnheader "Resource Size":
+            - generic: Resource Size
+          - columnheader "Est Savings":
+            - generic: Est Savings
+      - rowgroup:
+        - row "hsinhsinyuan.com 1st party 515.1 KiB 433.1 KiB":
+          - cell "hsinhsinyuan.com 1st party":
+            - generic: hsinhsinyuan.com
+            - generic: 1st party
+          - cell
+          - cell "515.1 KiB":
+            - generic "527,469 bytes": 515.1 KiB
+          - cell "433.1 KiB":
+            - generic "443,522 bytes": 433.1 KiB
+        - row "div.works-stack > article#top-gear-china-uk-special > a.media-frame > video.featured-reel-video <video class=\"featured-reel-video\" data-featured-reel-video=\"\" data-featured-reel-mode=\"after-hold\" muted=\"\" loop=\"\" playsinline=\"\" webkit-playsinline=\"\" preload=\"none\" poster=\"/assets/portfolio/top-gear-uk-special-car.jpg\" aria-hidden=\"true\" tabindex=\"-1\"> …portfolio/top-gear-uk-special-car.jpg(hsinhsinyuan.com) 253.3 KiB 214.5 KiB":
+          - cell "div.works-stack > article#top-gear-china-uk-special > a.media-frame > video.featured-reel-video <video class=\"featured-reel-video\" data-featured-reel-video=\"\" data-featured-reel-mode=\"after-hold\" muted=\"\" loop=\"\" playsinline=\"\" webkit-playsinline=\"\" preload=\"none\" poster=\"/assets/portfolio/top-gear-uk-special-car.jpg\" aria-hidden=\"true\" tabindex=\"-1\">":
+            - generic "div.works-stack > article#top-gear-china-uk-special > a.media-frame > video.featured-reel-video":
+              - generic: div.works-stack > article#top-gear-china-uk-special > a.media-frame > video.featured-reel-video
+              - generic: <video class="featured-reel-video" data-featured-reel-video="" data-featured-reel-mode="after-hold" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" poster="/assets/portfolio/top-gear-uk-special-car.jpg" aria-hidden="true" tabindex="-1">
+          - cell "…portfolio/top-gear-uk-special-car.jpg(hsinhsinyuan.com)":
+            - generic "https://hsinhsinyuan.com/assets/portfolio/top-gear-uk-special-car.jpg":
+              - link "…portfolio/top-gear-uk-special-car.jpg":
+                - /url: https://hsinhsinyuan.com/assets/portfolio/top-gear-uk-special-car.jpg
+              - text: (hsinhsinyuan.com)
+          - cell "253.3 KiB":
+            - generic "259,343 bytes": 253.3 KiB
+          - cell "214.5 KiB":
+            - generic "219,657 bytes": 214.5 KiB
+        - row "Using a modern image format (WebP, AVIF) or increasing the image compression could improve this image’s download size 17.2 KiB":
+          - cell
+          - cell "Using a modern image format (WebP, AVIF) or increasing the image compression could improve this image’s download size":
+            - generic: Using a modern image format (WebP, AVIF) or increasing the image compression could improve this image’s download size
+          - cell
+          - cell "17.2 KiB":
+            - generic "17,654 bytes": 17.2 KiB
+        - row "This image file is larger than it needs to be (1600x906) for its displayed dimensions (598x398). Use responsive images to reduce the image download size. 211.7 KiB":
+          - cell
+          - cell "This image file is larger than it needs to be (1600x906) for its displayed dimensions (598x398). Use responsive images to reduce the image download size.":
+            - generic: This image file is larger than it needs to be (1600x906) for its displayed dimensions (598x398). Use responsive images to reduce the image download size.
+          - cell
+          - cell "211.7 KiB":
+            - generic "216,758 bytes": 211.7 KiB
+        - 'row "div.archive-chronology > article.archive-card > span.archive-card-media > video.archive-card-reel <video class=\"archive-card-reel\" data-archive-reel-video=\"\" data-archive-reel-mode=\"after-hold\" muted=\"\" loop=\"\" playsinline=\"\" webkit-playsinline=\"\" preload=\"none\" poster=\"/assets/showreel/ghost-hand-divine-car-card-reel-poster.webp\" aria-hidden=\"true\" tabindex=\"-1\" style=\"object-position: 56% 42%\"> …showreel/ghost-hand-divine-car-card-reel-poster.webp(hsinhsinyuan.com) 141.5 KiB 120.3 KiB"':
+          - 'cell "div.archive-chronology > article.archive-card > span.archive-card-media > video.archive-card-reel <video class=\"archive-card-reel\" data-archive-reel-video=\"\" data-archive-reel-mode=\"after-hold\" muted=\"\" loop=\"\" playsinline=\"\" webkit-playsinline=\"\" preload=\"none\" poster=\"/assets/showreel/ghost-hand-divine-car-card-reel-poster.webp\" aria-hidden=\"true\" tabindex=\"-1\" style=\"object-position: 56% 42%\">"':
+            - generic "div.archive-chronology > article.archive-card > span.archive-card-media > video.archive-card-reel":
+              - generic: div.archive-chronology > article.archive-card > span.archive-card-media > video.archive-card-reel
+              - generic: "<video class=\"archive-card-reel\" data-archive-reel-video=\"\" data-archive-reel-mode=\"after-hold\" muted=\"\" loop=\"\" playsinline=\"\" webkit-playsinline=\"\" preload=\"none\" poster=\"/assets/showreel/ghost-hand-divine-car-card-reel-poster.webp\" aria-hidden=\"true\" tabindex=\"-1\" style=\"object-position: 56% 42%\">"
+          - cell "…showreel/ghost-hand-divine-car-card-reel-poster.webp(hsinhsinyuan.com)":
+            - generic "https://hsinhsinyuan.com/assets/showreel/ghost-hand-divine-car-card-reel-poster.webp":
+              - link "…showreel/ghost-hand-divine-car-card-reel-poster.webp":
+                - /url: https://hsinhsinyuan.com/assets/showreel/ghost-hand-divine-car-card-reel-poster.webp
+              - text: (hsinhsinyuan.com)
+          - cell "141.5 KiB":
+            - generic "144,878 bytes": 141.5 KiB
+          - cell "120.3 KiB":
+            - generic "123,205 bytes": 120.3 KiB
+        - row "Increasing the image compression factor could improve this image’s download size 20.9 KiB":
+          - cell
+          - cell "Increasing the image compression factor could improve this image’s download size":
+            - generic: Increasing the image compression factor could improve this image’s download size
+          - cell
+          - cell "20.9 KiB":
+            - generic "21,439 bytes": 20.9 KiB
+        - row "This image file is larger than it needs to be (1029x720) for its displayed dimensions (481x270). Use responsive images to reduce the image download size. 116.6 KiB":
+          - cell
+          - cell "This image file is larger than it needs to be (1029x720) for its displayed dimensions (481x270). Use responsive images to reduce the image download size.":
+            - generic: This image file is larger than it needs to be (1029x720) for its displayed dimensions (481x270). Use responsive images to reduce the image download size.
+          - cell
+          - cell "116.6 KiB":
+            - generic "119,440 bytes": 116.6 KiB
+        - 'row "div.archive-chronology > a.archive-card > span.archive-card-media > video.archive-card-reel <video class=\"archive-card-reel\" data-archive-reel-video=\"\" data-archive-reel-mode=\"after-hold\" muted=\"\" loop=\"\" playsinline=\"\" webkit-playsinline=\"\" preload=\"none\" poster=\"/assets/showreel/overclocking-card-reel-poster.webp\" aria-hidden=\"true\" tabindex=\"-1\" style=\"object-position: 50% 50%\"> …showreel/overclocking-card-reel-poster.webp(hsinhsinyuan.com) 66.5 KiB 54.9 KiB"':
+          - 'cell "div.archive-chronology > a.archive-card > span.archive-card-media > video.archive-card-reel <video class=\"archive-card-reel\" data-archive-reel-video=\"\" data-archive-reel-mode=\"after-hold\" muted=\"\" loop=\"\" playsinline=\"\" webkit-playsinline=\"\" preload=\"none\" poster=\"/assets/showreel/overclocking-card-reel-poster.webp\" aria-hidden=\"true\" tabindex=\"-1\" style=\"object-position: 50% 50%\">"':
+            - generic "div.archive-chronology > a.archive-card > span.archive-card-media > video.archive-card-reel":
+              - generic: div.archive-chronology > a.archive-card > span.archive-card-media > video.archive-card-reel
+              - generic: "<video class=\"archive-card-reel\" data-archive-reel-video=\"\" data-archive-reel-mode=\"after-hold\" muted=\"\" loop=\"\" playsinline=\"\" webkit-playsinline=\"\" preload=\"none\" poster=\"/assets/showreel/overclocking-card-reel-poster.webp\" aria-hidden=\"true\" tabindex=\"-1\" style=\"object-position: 50% 50%\">"
+          - cell "…showreel/overclocking-card-reel-poster.webp(hsinhsinyuan.com)":
+            - generic "https://hsinhsinyuan.com/assets/showreel/overclocking-card-reel-poster.webp":
+              - link "…showreel/overclocking-card-reel-poster.webp":
+                - /url: https://hsinhsinyuan.com/assets/showreel/overclocking-card-reel-poster.webp
+              - text: (hsinhsinyuan.com)
+          - cell "66.5 KiB":
+            - generic "68,144 bytes": 66.5 KiB
+          - cell "54.9 KiB":
+            - generic "56,179 bytes": 54.9 KiB
+        - row "This image file is larger than it needs to be (1029x720) for its displayed dimensions (481x270). Use responsive images to reduce the image download size. 54.9 KiB":
+          - cell
+          - cell "This image file is larger than it needs to be (1029x720) for its displayed dimensions (481x270). Use responsive images to reduce the image download size.":
+            - generic: This image file is larger than it needs to be (1029x720) for its displayed dimensions (481x270). Use responsive images to reduce the image download size.
+          - cell
+          - cell "54.9 KiB":
+            - generic "56,179 bytes": 54.9 KiB
+        - 'row "div.archive-chronology > a.archive-card > span.archive-card-media > video.archive-card-reel <video class=\"archive-card-reel\" data-archive-reel-video=\"\" data-archive-reel-mode=\"after-hold\" muted=\"\" loop=\"\" playsinline=\"\" webkit-playsinline=\"\" preload=\"none\" poster=\"/assets/showreel/three-minute-micro-drama-card-reel-poster.webp\" aria-hidden=\"true\" tabindex=\"-1\" style=\"object-position: 45% 34%\"> …showreel/three-minute-micro-drama-card-reel-poster.webp(hsinhsinyuan.com) 32.1 KiB 26.4 KiB"':
+          - 'cell "div.archive-chronology > a.archive-card > span.archive-card-media > video.archive-card-reel <video class=\"archive-card-reel\" data-archive-reel-video=\"\" data-archive-reel-mode=\"after-hold\" muted=\"\" loop=\"\" playsinline=\"\" webkit-playsinline=\"\" preload=\"none\" poster=\"/assets/showreel/three-minute-micro-drama-card-reel-poster.webp\" aria-hidden=\"true\" tabindex=\"-1\" style=\"object-position: 45% 34%\">"':
+            - generic "div.archive-chronology > a.archive-card > span.archive-card-media > video.archive-card-reel":
+              - generic: div.archive-chronology > a.archive-card > span.archive-card-media > video.archive-card-reel
+              - generic: "<video class=\"archive-card-reel\" data-archive-reel-video=\"\" data-archive-reel-mode=\"after-hold\" muted=\"\" loop=\"\" playsinline=\"\" webkit-playsinline=\"\" preload=\"none\" poster=\"/assets/showreel/three-minute-micro-drama-card-reel-poster.webp\" aria-hidden=\"true\" tabindex=\"-1\" style=\"object-position: 45% 34%\">"
+          - cell "…showreel/three-minute-micro-drama-card-reel-poster.webp(hsinhsinyuan.com)":
+            - generic "https://hsinhsinyuan.com/assets/showreel/three-minute-micro-drama-card-reel-poster.webp":
+              - link "…showreel/three-minute-micro-drama-card-reel-poster.webp":
+                - /url: https://hsinhsinyuan.com/assets/showreel/three-minute-micro-drama-card-reel-poster.webp
+              - text: (hsinhsinyuan.com)
+          - cell "32.1 KiB":
+            - generic "32,828 bytes": 32.1 KiB
+          - cell "26.4 KiB":
+            - generic "27,064 bytes": 26.4 KiB
+        - row "This image file is larger than it needs to be (1029x720) for its displayed dimensions (481x270). Use responsive images to reduce the image download size. 26.4 KiB":
+          - cell
+          - cell "This image file is larger than it needs to be (1029x720) for its displayed dimensions (481x270). Use responsive images to reduce the image download size.":
+            - generic: This image file is larger than it needs to be (1029x720) for its displayed dimensions (481x270). Use responsive images to reduce the image download size.
+          - cell
+          - cell "26.4 KiB":
+            - generic "27,064 bytes": 26.4 KiB
+        - row "div.works-stack > article#interior-spatial-brand-films > a.media-frame > video.featured-reel-video <video class=\"featured-reel-video\" data-featured-reel-video=\"\" data-featured-reel-mode=\"after-hold\" muted=\"\" loop=\"\" playsinline=\"\" webkit-playsinline=\"\" preload=\"none\" poster=\"/assets/portfolio/gorgeous-space-sunny-wang-frontal.webp\" aria-hidden=\"true\" tabindex=\"-1\"> …portfolio/gorgeous-space-sunny-wang-frontal.webp(hsinhsinyuan.com) 21.8 KiB 17.0 KiB":
+          - cell "div.works-stack > article#interior-spatial-brand-films > a.media-frame > video.featured-reel-video <video class=\"featured-reel-video\" data-featured-reel-video=\"\" data-featured-reel-mode=\"after-hold\" muted=\"\" loop=\"\" playsinline=\"\" webkit-playsinline=\"\" preload=\"none\" poster=\"/assets/portfolio/gorgeous-space-sunny-wang-frontal.webp\" aria-hidden=\"true\" tabindex=\"-1\">":
+            - generic "div.works-stack > article#interior-spatial-brand-films > a.media-frame > video.featured-reel-video":
+              - generic: div.works-stack > article#interior-spatial-brand-films > a.media-frame > video.featured-reel-video
+              - generic: <video class="featured-reel-video" data-featured-reel-video="" data-featured-reel-mode="after-hold" muted="" loop="" playsinline="" webkit-playsinline="" preload="none" poster="/assets/portfolio/gorgeous-space-sunny-wang-frontal.webp" aria-hidden="true" tabindex="-1">
+          - cell "…portfolio/gorgeous-space-sunny-wang-frontal.webp(hsinhsinyuan.com)":
+            - generic "https://hsinhsinyuan.com/assets/portfolio/gorgeous-space-sunny-wang-frontal.webp":
+              - link "…portfolio/gorgeous-space-sunny-wang-frontal.webp":
+                - /url: https://hsinhsinyuan.com/assets/portfolio/gorgeous-space-sunny-wang-frontal.webp
+              - text: (hsinhsinyuan.com)
+          - cell "21.8 KiB":
+            - generic "22,276 bytes": 21.8 KiB
+          - cell "17.0 KiB":
+            - generic "17,417 bytes": 17.0 KiB
+        - row "This image file is larger than it needs to be (1280x720) for its displayed dimensions (598x336). Use responsive images to reduce the image download size. 17.0 KiB":
+          - cell
+          - cell "This image file is larger than it needs to be (1280x720) for its displayed dimensions (598x336). Use responsive images to reduce the image download size.":
+            - generic: This image file is larger than it needs to be (1280x720) for its displayed dimensions (598x336). Use responsive images to reduce the image download size.
+          - cell
+          - cell "17.0 KiB":
+            - generic "17,417 bytes": 17.0 KiB
+    - generic "LCP breakdown":
+      - generic: LCP breakdown
+    - generic "3rd parties":
+      - generic: 3rd parties
+    - text: These insights are also available in the Chrome DevTools Performance Panel -
+    - link "record a trace":
+      - /url: https://developer.chrome.com/docs/devtools/performance/reference?utm_source=lighthouse&utm_medium=lr
+    - text: to view more detailed information.
+    - generic: Diagnostics
+    - generic "Avoid enormous network payloads —Total size was 12,513 KiB":
+      - generic: Avoid enormous network payloads
+      - text: —Total size was 12,513 KiB
+    - text: Large network payloads cost users real money and are highly correlated with long load times.
+    - link "Learn how to reduce payload sizes":
+      - /url: https://developer.chrome.com/docs/lighthouse/performance/total-byte-weight/?utm_source=lighthouse&utm_medium=lr
+    - text: .
+    - generic "This audit does not contribute to the overall category score.": Unscored
+    - checkbox "Show 3rd-party resources (2)" [checked]
+    - text: Show 3rd-party resources (2)
+    - table:
+      - rowgroup:
+        - row "URL Transfer Size":
+          - columnheader "URL":
+            - generic: URL
+          - columnheader "Transfer Size":
+            - generic: Transfer Size
+      - rowgroup:
+        - row "hsinhsinyuan.com 1st party 10,319.4 KiB":
+          - cell "hsinhsinyuan.com 1st party":
+            - generic: hsinhsinyuan.com
+            - generic: 1st party
+          - cell "10,319.4 KiB":
+            - generic "10,567,089 bytes": 10,319.4 KiB
+        - row "…showreel/slow-steps-card-reel.mp4(hsinhsinyuan.com) 7,254.2 KiB":
+          - cell "…showreel/slow-steps-card-reel.mp4(hsinhsinyuan.com)":
+            - generic "https://hsinhsinyuan.com/assets/showreel/slow-steps-card-reel.mp4":
+              - link "…showreel/slow-steps-card-reel.mp4":
+                - /url: https://hsinhsinyuan.com/assets/showreel/slow-steps-card-reel.mp4
+              - text: (hsinhsinyuan.com)
+          - cell "7,254.2 KiB":
+            - generic "7,428,303 bytes": 7,254.2 KiB
+        - row "…mobile/slow-steps-card-reel-mobile.mp4(hsinhsinyuan.com) 2,240.2 KiB":
+          - cell "…mobile/slow-steps-card-reel-mobile.mp4(hsinhsinyuan.com)":
+            - generic "https://hsinhsinyuan.com/assets/showreel/mobile/slow-steps-card-reel-mobile.mp4":
+              - link "…mobile/slow-steps-card-reel-mobile.mp4":
+                - /url: https://hsinhsinyuan.com/assets/showreel/mobile/slow-steps-card-reel-mobile.mp4
+              - text: (hsinhsinyuan.com)
+          - cell "2,240.2 KiB":
+            - generic "2,293,948 bytes": 2,240.2 KiB
+        - row "…portfolio/top-gear-uk-special-car.jpg(hsinhsinyuan.com) 253.8 KiB":
+          - cell "…portfolio/top-gear-uk-special-car.jpg(hsinhsinyuan.com)":
+            - generic "https://hsinhsinyuan.com/assets/portfolio/top-gear-uk-special-car.jpg":
+              - link "…portfolio/top-gear-uk-special-car.jpg":
+                - /url: https://hsinhsinyuan.com/assets/portfolio/top-gear-uk-special-car.jpg
+              - text: (hsinhsinyuan.com)
+          - cell "253.8 KiB":
+            - generic "259,868 bytes": 253.8 KiB
+        - row "…portfolio/slow-steps-poster.webp(hsinhsinyuan.com) 158.8 KiB":
+          - cell "…portfolio/slow-steps-poster.webp(hsinhsinyuan.com)":
+            - generic "https://hsinhsinyuan.com/assets/portfolio/slow-steps-poster.webp":
+              - link "…portfolio/slow-steps-poster.webp":
+                - /url: https://hsinhsinyuan.com/assets/portfolio/slow-steps-poster.webp
+              - text: (hsinhsinyuan.com)
+          - cell "158.8 KiB":
+            - generic "162,580 bytes": 158.8 KiB
+        - row "…portfolio/my-art-my-voice-performance-2.jpg(hsinhsinyuan.com) 151.6 KiB":
+          - cell "…portfolio/my-art-my-voice-performance-2.jpg(hsinhsinyuan.com)":
+            - generic "https://hsinhsinyuan.com/assets/portfolio/my-art-my-voice-performance-2.jpg":
+              - link "…portfolio/my-art-my-voice-performance-2.jpg":
+                - /url: https://hsinhsinyuan.com/assets/portfolio/my-art-my-voice-performance-2.jpg
+              - text: (hsinhsinyuan.com)
+          - cell "151.6 KiB":
+            - generic "155,256 bytes": 151.6 KiB
+        - row "…showreel/ghost-hand-divine-car-card-reel-poster.webp(hsinhsinyuan.com) 142.0 KiB":
+          - cell "…showreel/ghost-hand-divine-car-card-reel-poster.webp(hsinhsinyuan.com)":
+            - generic "https://hsinhsinyuan.com/assets/showreel/ghost-hand-divine-car-card-reel-poster.webp":
+              - link "…showreel/ghost-hand-divine-car-card-reel-poster.webp":
+                - /url: https://hsinhsinyuan.com/assets/showreel/ghost-hand-divine-car-card-reel-poster.webp
+              - text: (hsinhsinyuan.com)
+          - cell "142.0 KiB":
+            - generic "145,419 bytes": 142.0 KiB
+        - row "…showreel/overclocking-card-reel-poster.webp(hsinhsinyuan.com) 67.1 KiB":
+          - cell "…showreel/overclocking-card-reel-poster.webp(hsinhsinyuan.com)":
+            - generic "https://hsinhsinyuan.com/assets/showreel/overclocking-card-reel-poster.webp":
+              - link "…showreel/overclocking-card-reel-poster.webp":
+                - /url: https://hsinhsinyuan.com/assets/showreel/overclocking-card-reel-poster.webp
+              - text: (hsinhsinyuan.com)
+          - cell "67.1 KiB":
+            - generic "68,675 bytes": 67.1 KiB
+        - row "…logos/pts-mono.svg(hsinhsinyuan.com) 51.8 KiB":
+          - cell "…logos/pts-mono.svg(hsinhsinyuan.com)":
+            - generic "https://hsinhsinyuan.com/assets/logos/pts-mono.svg":
+              - link "…logos/pts-mono.svg":
+                - /url: https://hsinhsinyuan.com/assets/logos/pts-mono.svg
+              - text: (hsinhsinyuan.com)
+          - cell "51.8 KiB":
+            - generic "53,040 bytes": 51.8 KiB
+        - row "mirrormedia.mg 1,649.5 KiB":
+          - cell "mirrormedia.mg":
+            - generic: mirrormedia.mg
+          - cell "1,649.5 KiB":
+            - generic "1,689,136 bytes": 1,649.5 KiB
+        - row "/images/00f85da2-db1d-4c46-9b3d-a7359d911e52-w1600.png(v3-statics.mirrormedia.mg) 1,649.5 KiB":
+          - cell "/images/00f85da2-db1d-4c46-9b3d-a7359d911e52-w1600.png(v3-statics.mirrormedia.mg)":
+            - generic "https://v3-statics.mirrormedia.mg/images/00f85da2-db1d-4c46-9b3d-a7359d911e52-w1600.png":
+              - link "/images/00f85da2-db1d-4c46-9b3d-a7359d911e52-w1600.png":
+                - /url: https://v3-statics.mirrormedia.mg/images/00f85da2-db1d-4c46-9b3d-a7359d911e52-w1600.png
+              - text: (v3-statics.mirrormedia.mg)
+          - cell "1,649.5 KiB":
+            - generic "1,689,136 bytes": 1,649.5 KiB
+        - row "taiwanplus.com 386.5 KiB":
+          - cell "taiwanplus.com":
+            - generic: taiwanplus.com
+          - cell "386.5 KiB":
+            - generic "395,805 bytes": 386.5 KiB
+        - row "/program/224be7ed-057b-400f-af63-a8582cd80cfb.webp(prod-img.taiwanplus.com) 386.5 KiB":
+          - cell "/program/224be7ed-057b-400f-af63-a8582cd80cfb.webp(prod-img.taiwanplus.com)":
+            - generic "https://prod-img.taiwanplus.com/program/224be7ed-057b-400f-af63-a8582cd80cfb.webp":
+              - link "/program/224be7ed-057b-400f-af63-a8582cd80cfb.webp":
+                - /url: https://prod-img.taiwanplus.com/program/224be7ed-057b-400f-af63-a8582cd80cfb.webp
+              - text: (prod-img.taiwanplus.com)
+          - cell "386.5 KiB":
+            - generic "395,805 bytes": 386.5 KiB
+    - text: More information about the performance of your application. These numbers don't
+    - link "directly affect":
+      - /url: https://developer.chrome.com/docs/lighthouse/performance/performance-scoring/?utm_source=lighthouse&utm_medium=lr
+    - text: the Performance score.
+    - generic "Passed audits (20) Show":
+      - generic: Passed audits (20)
+      - generic: Show
+    - text: — —
+    - heading "96 Accessibility" [level=2]:
+      - generic: "96"
+      - generic: Accessibility
+    - text: These checks highlight opportunities to
+    - link "improve the accessibility of your web app":
+      - /url: https://developer.chrome.com/docs/lighthouse/accessibility/?utm_source=lighthouse&utm_medium=lr
+    - text: . Automatic detection can only detect a subset of issues and does not guarantee the accessibility of your web app, so
+    - link "manual testing":
+      - /url: https://web.dev/articles/how-to-review?utm_source=lighthouse&utm_medium=lr
+    - text: is also encouraged.
+    - generic: Best practices
+    - generic "Touch targets do not have sufficient size or spacing.":
+      - generic: Touch targets do not have sufficient size or spacing.
+    - text: Touch targets with sufficient size and spacing help users who may have difficulty targeting small controls to activate the targets.
+    - link "Learn more about touch targets":
+      - /url: https://dequeuniversity.com/rules/axe/4.14/target-size
+    - text: .
+    - table:
+      - rowgroup:
+        - row "Failing Elements":
+          - columnheader "Failing Elements":
+            - generic: Failing Elements
+      - rowgroup:
+        - row "WATCH OFFICIAL TRAILER <a class=\"archive-card-action\" href=\"https://www.youtube.com/watch?v=6g9YLv30DyU\" target=\"_blank\" rel=\"noreferrer\">":
+          - cell "WATCH OFFICIAL TRAILER <a class=\"archive-card-action\" href=\"https://www.youtube.com/watch?v=6g9YLv30DyU\" target=\"_blank\" rel=\"noreferrer\">":
+            - generic "article.archive-card > span.archive-card-copy > span.archive-card-actions > a.archive-card-action":
+              - generic: WATCH OFFICIAL TRAILER
+              - generic: <a class="archive-card-action" href="https://www.youtube.com/watch?v=6g9YLv30DyU" target="_blank" rel="noreferrer">
+        - row "VIEW CREDITED ROLE <a class=\"archive-card-action archive-card-action-secondary\" href=\"https://zh.wikipedia.org/zh-tw/%E9%8B%BC%E9%90%B5%E4%B9%8B%E5%BF%83\" target=\"_blank\" rel=\"noreferrer\">":
+          - cell "VIEW CREDITED ROLE <a class=\"archive-card-action archive-card-action-secondary\" href=\"https://zh.wikipedia.org/zh-tw/%E9%8B%BC%E9%90%B5%E4%B9%8B%E5%BF%83\" target=\"_blank\" rel=\"noreferrer\">":
+            - generic "article.archive-card > span.archive-card-copy > span.archive-card-actions > a.archive-card-action":
+              - generic: VIEW CREDITED ROLE
+              - generic: <a class="archive-card-action archive-card-action-secondary" href="https://zh.wikipedia.org/zh-tw/%E9%8B%BC%E9%90%B5%E4%B9%8B%E5%BF%83" target="_blank" rel="noreferrer">
+        - row "VIEW CREDITED ROLE <a class=\"archive-card-action archive-card-action-secondary\" href=\"https://zh.wikipedia.org/zh-tw/%E9%8B%BC%E9%90%B5%E4%B9%8B%E5%BF%83\" target=\"_blank\" rel=\"noreferrer\">":
+          - cell "VIEW CREDITED ROLE <a class=\"archive-card-action archive-card-action-secondary\" href=\"https://zh.wikipedia.org/zh-tw/%E9%8B%BC%E9%90%B5%E4%B9%8B%E5%BF%83\" target=\"_blank\" rel=\"noreferrer\">":
+            - generic "article.archive-card > span.archive-card-copy > span.archive-card-actions > a.archive-card-action":
+              - generic: VIEW CREDITED ROLE
+              - generic: <a class="archive-card-action archive-card-action-secondary" href="https://zh.wikipedia.org/zh-tw/%E9%8B%BC%E9%90%B5%E4%B9%8B%E5%BF%83" target="_blank" rel="noreferrer">
+        - row "WATCH OFFICIAL TRAILER <a class=\"archive-card-action\" href=\"https://www.youtube.com/watch?v=6g9YLv30DyU\" target=\"_blank\" rel=\"noreferrer\">":
+          - cell "WATCH OFFICIAL TRAILER <a class=\"archive-card-action\" href=\"https://www.youtube.com/watch?v=6g9YLv30DyU\" target=\"_blank\" rel=\"noreferrer\">":
+            - generic "article.archive-card > span.archive-card-copy > span.archive-card-actions > a.archive-card-action":
+              - generic: WATCH OFFICIAL TRAILER
+              - generic: <a class="archive-card-action" href="https://www.youtube.com/watch?v=6g9YLv30DyU" target="_blank" rel="noreferrer">
+        - row "WATCH OFFICIAL PROMO <a class=\"archive-card-action\" href=\"https://www.youtube.com/watch?v=DVzQf5COsyk\" target=\"_blank\" rel=\"noreferrer\">":
+          - cell "WATCH OFFICIAL PROMO <a class=\"archive-card-action\" href=\"https://www.youtube.com/watch?v=DVzQf5COsyk\" target=\"_blank\" rel=\"noreferrer\">":
+            - generic "article.archive-card > span.archive-card-copy > span.archive-card-actions > a.archive-card-action":
+              - generic: WATCH OFFICIAL PROMO
+              - generic: <a class="archive-card-action" href="https://www.youtube.com/watch?v=DVzQf5COsyk" target="_blank" rel="noreferrer">
+        - row "VIEW CREDITED ROLE <a class=\"archive-card-action archive-card-action-secondary\" href=\"https://zh.wikipedia.org/zh-tw/%E8%AC%8A%E8%A8%80%E9%81%8A%E6%88%B2\" target=\"_blank\" rel=\"noreferrer\">":
+          - cell "VIEW CREDITED ROLE <a class=\"archive-card-action archive-card-action-secondary\" href=\"https://zh.wikipedia.org/zh-tw/%E8%AC%8A%E8%A8%80%E9%81%8A%E6%88%B2\" target=\"_blank\" rel=\"noreferrer\">":
+            - generic "article.archive-card > span.archive-card-copy > span.archive-card-actions > a.archive-card-action":
+              - generic: VIEW CREDITED ROLE
+              - generic: <a class="archive-card-action archive-card-action-secondary" href="https://zh.wikipedia.org/zh-tw/%E8%AC%8A%E8%A8%80%E9%81%8A%E6%88%B2" target="_blank" rel="noreferrer">
+        - row "VIEW CREDITED ROLE <a class=\"archive-card-action archive-card-action-secondary\" href=\"https://zh.wikipedia.org/zh-tw/%E8%AC%8A%E8%A8%80%E9%81%8A%E6%88%B2\" target=\"_blank\" rel=\"noreferrer\">":
+          - cell "VIEW CREDITED ROLE <a class=\"archive-card-action archive-card-action-secondary\" href=\"https://zh.wikipedia.org/zh-tw/%E8%AC%8A%E8%A8%80%E9%81%8A%E6%88%B2\" target=\"_blank\" rel=\"noreferrer\">":
+            - generic "article.archive-card > span.archive-card-copy > span.archive-card-actions > a.archive-card-action":
+              - generic: VIEW CREDITED ROLE
+              - generic: <a class="archive-card-action archive-card-action-secondary" href="https://zh.wikipedia.org/zh-tw/%E8%AC%8A%E8%A8%80%E9%81%8A%E6%88%B2" target="_blank" rel="noreferrer">
+        - row "WATCH OFFICIAL PROMO <a class=\"archive-card-action\" href=\"https://www.youtube.com/watch?v=DVzQf5COsyk\" target=\"_blank\" rel=\"noreferrer\">":
+          - cell "WATCH OFFICIAL PROMO <a class=\"archive-card-action\" href=\"https://www.youtube.com/watch?v=DVzQf5COsyk\" target=\"_blank\" rel=\"noreferrer\">":
+            - generic "article.archive-card > span.archive-card-copy > span.archive-card-actions > a.archive-card-action":
+              - generic: WATCH OFFICIAL PROMO
+              - generic: <a class="archive-card-action" href="https://www.youtube.com/watch?v=DVzQf5COsyk" target="_blank" rel="noreferrer">
+    - generic "Identical links have the same purpose.":
+      - generic: Identical links have the same purpose.
+    - generic: These items highlight common accessibility best practices.
+    - generic "Additional items to manually check (10) Show":
+      - generic: Additional items to manually check (10)
+      - generic: Show
+    - text: These items address areas which an automated testing tool cannot cover. Learn more in our guide on
+    - link "conducting an accessibility review":
+      - /url: https://web.dev/articles/how-to-review?utm_source=lighthouse&utm_medium=lr
+    - text: .
+    - generic "Passed audits (23) Show":
+      - generic: Passed audits (23)
+      - generic: Show
+    - generic "Not applicable (38) Show":
+      - generic: Not applicable (38)
+      - generic: Show
+    - heading "100 Best Practices" [level=2]:
+      - generic: "100"
+      - generic: Best Practices
+    - generic: Trust and Safety
+    - generic "Ensure CSP is effective against XSS attacks":
+      - generic: Ensure CSP is effective against XSS attacks
+    - generic "Use a strong HSTS policy":
+      - generic: Use a strong HSTS policy
+    - generic "Ensure proper origin isolation with COOP":
+      - generic: Ensure proper origin isolation with COOP
+    - generic "Mitigate clickjacking with XFO or CSP":
+      - generic: Mitigate clickjacking with XFO or CSP
+    - generic "Mitigate DOM-based XSS with Trusted Types":
+      - generic: Mitigate DOM-based XSS with Trusted Types
+    - generic: Browser Compatibility
+    - generic "Baseline Features":
+      - generic: Baseline Features
+    - generic "Passed audits (13) Show":
+      - generic: Passed audits (13)
+      - generic: Show
+    - generic "Not applicable (2) Show":
+      - generic: Not applicable (2)
+      - generic: Show
+    - heading "100 SEO" [level=2]:
+      - generic: "100"
+      - generic: SEO
+    - text: These checks ensure that your page is following basic search engine optimization advice. There are many additional factors Lighthouse does not score here that may affect your search ranking, including performance on
+    - link "Core Web Vitals":
+      - /url: https://web.dev/explore/vitals?utm_source=lighthouse&utm_medium=lr
+    - text: .
+    - link "Learn more about Google Search Essentials":
+      - /url: https://support.google.com/webmasters/answer/35769
+    - text: .
+    - generic "Additional items to manually check (1) Hide":
+      - generic: Additional items to manually check (1)
+      - generic: Hide
+    - generic "Structured data is valid":
+      - generic: Structured data is valid
+    - generic: Run these additional validators on your site to check additional SEO best practices.
+    - generic "Passed audits (10) Show":
+      - generic: Passed audits (10)
+      - generic: Show
+    - heading "2/3 Agentic Browsing" [level=2]:
+      - generic: 2/3
+      - generic: Agentic Browsing
+    - text: These checks ensure high-quality,
+    - link "browsable websites for AI agents":
+      - /url: https://goo.gle/lighthouse-agentic-web
+    - text: and validate the correctness of WebMCP integrations. This category is still under development and subject to change.
+    - generic: Agent Discoverability
+    - generic "llms.txt does not follow recommendations":
+      - generic: llms.txt does not follow recommendations
+    - generic: These audits validate that websites expose discoverable resources, documentation, and catalogs for AI agents.
+    - generic "Passed audits (2) Show":
+      - generic: Passed audits (2)
+      - generic: Show
+    - text: — —
+    - generic "Not applicable (4) Show":
+      - generic: Not applicable (4)
+      - generic: Show
+- text: — — — — — — — —
+- contentinfo:
+  - generic: More on PageSpeed Insights
+  - link "What's new":
+    - /url: https://developers.google.com/speed/docs/insights/release_notes
+  - link "Documentation":
+    - /url: https://developers.google.com/speed/docs/insights/v5/about
+  - link "Learn about Web Performance":
+    - /url: https://developers.google.com/speed
+  - link "Ask questions on Stack Overflow":
+    - /url: https://stackoverflow.com/questions/tagged/pagespeed-insights
+  - link "Mailing list":
+    - /url: https://groups.google.com/g/pagespeed-insights-discuss
+  - generic: Related Content
+  - link "Updates":
+    - /url: https://developer.chrome.com/blog
+  - link "Web Fundamentals":
+    - /url: https://developers.google.com/focus/web-development
+  - link "Case Studies":
+    - /url: https://web.dev/case-studies
+  - link "Podcasts":
+    - /url: https://web.dev/shows
+  - generic: Connect
+  - link "Twitter":
+    - /url: https://twitter.com/ChromiumDev
+  - link "Youtube":
+    - /url: https://www.youtube.com/user/ChromeDevelopers
+  - link "Google Developers Logo":
+    - /url: https://developers.google.com/
+    - img "Google Developers Logo"
+  - link "Chrome":
+    - /url: https://developer.chrome.com/
+  - link "Firebase":
+    - /url: https://firebase.google.com/
+  - link "All products":
+    - /url: https://developers.google.com/products/
+  - link "Terms and Privacy Policy":
+    - /url: https://policies.google.com/
+  - text: For details, see the
+  - link "Google Developers Site Policies":
+    - /url: https://developers.google.com/terms/site-policies
+  - text: .

@@ -1,0 +1,10 @@
+{
+  "provider": "google-gemini-api",
+  "requestedModel": "gemini-3.8-flash",
+  "observedModel": "gemini-3.8-flash",
+  "completedModel": "gemini-3.8-flash",
+  "completedAt": "2026-11-30T16:59:10.050Z",
+  "status": "completed",
+  "generationRequests": 1,
+  "automaticRetries": false
+}

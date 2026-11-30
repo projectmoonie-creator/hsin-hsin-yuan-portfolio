@@ -1,0 +1,10 @@
+{
+  "provider": "Claude Code",
+  "requestedModel": "opus",
+  "observedModel": "claude-opus-5-5",
+  "completedModel": "claude-opus-5-5",
+  "completedAt": "2026-11-30T17:00:16.815Z",
+  "packetSha256": "d3da1ffee11edfa2c0870b0d6f63ea1a73cd2b4ecc9001e4e27909fbe25c49fd",
+  "result": "completed",
+  "lane": "Claude Code subscription token via ask-claude.sh"
+}
