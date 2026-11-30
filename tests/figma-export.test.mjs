@@ -141,12 +141,17 @@ test("Figma SVG export keeps portfolio layers editable and named", () => {
   assert.match(desktopHome, /#D8FF3E/);
   const desktopHeroImage = heroImageBlock(desktopHome, "layer-hero-image");
   const mobileHeroImage = heroImageBlock(mobileHome, "layer-mobile-hero-image");
-  assert.match(desktopHeroImage, /data-source="hsin-working-white-space\.jpg"/);
-  assert.match(desktopHeroImage, /data-focal-x="0\.38" data-focal-y="0\.78"/);
-  assert.match(desktopHeroImage, /<clipPath id="layer-hero-image-clip">/);
-  assert.match(desktopHeroImage, /<image[^>]*x="-12\.36" y="22\.88" width="832" height="624"[^>]*clip-path="url\(#layer-hero-image-clip\)"/);
-  assert.match(mobileHeroImage, /data-source="hsin-working-white-space\.jpg"/);
-  assert.match(mobileHeroImage, /<image[^>]*x="0\.744" y="36\.688" width="403\.2" height="302\.4"/);
+  assert.match(desktopHeroImage, /data-source="hsin-seorae-3554\.jpg"/);
+  assert.match(desktopHeroImage, /data-focal-x="0\.5" data-focal-y="0\.04"/);
+  assert.match(desktopHeroImage, /<clipPath id="layer-hero-image-clip"><rect x="72" y="104" width="300" height="375"/);
+  assert.match(mobileHeroImage, /<clipPath id="layer-mobile-hero-image-clip"><rect x="24" y="76" width="220" height="275"/);
+  for (const [block, frame] of [[desktopHeroImage, {x:72,y:104,w:300,h:375}], [mobileHeroImage, {x:24,y:76,w:220,h:275}]]) {
+    const image = block.match(/<image[^>]* x="([^"]+)" y="([^"]+)" width="([^"]+)" height="([^"]+)"/);
+    assert.ok(image, "portrait export has geometry");
+    const [x,y,w,h] = image.slice(1).map(Number);
+    assert.ok(x <= frame.x + 0.01 && y <= frame.y + 0.01 && x+w >= frame.x+frame.w-0.01 && y+h >= frame.y+frame.h-0.01, "portrait fills frame without gutters");
+  }
+  assert.match(mobileHeroImage, /data-source="hsin-seorae-3554\.jpg"/);
   assert.doesNotMatch(desktopHeroImage, /slow-steps-poster\.webp/);
   assert.doesNotMatch(mobileHeroImage, /slow-steps-poster\.webp/);
   assert.doesNotMatch(desktopHome, /paris-cultural-olympiad-team\.jpg/);
@@ -256,6 +261,6 @@ test("one HeroMedia source mutation reaches website and both Figma frames", () =
   assert.match(website, /my-art-my-voice-interview-640\.avif/);
   for (const output of [website, desktop, mobile]) {
     assert.match(output, /my-art-my-voice-interview\.jpg/);
-    assert.doesNotMatch(output, /hsin-working-white-space\.jpg/);
+    assert.doesNotMatch(output, /hsin-seorae-3554\.jpg/);
   }
 });

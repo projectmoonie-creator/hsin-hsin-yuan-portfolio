@@ -122,9 +122,9 @@ function focalPercent(value) {
 }
 
 const HERO_FRAME_ASPECTS = Object.freeze({
-  wide: 5 / 4.2,
-  stacked: 16 / 10.4,
-  mobile: 1 / 0.94,
+  wide: 4 / 5,
+  stacked: 4 / 5,
+  mobile: 4 / 5,
 });
 
 function transformNumber(value) {
@@ -174,11 +174,12 @@ export function renderHeroMedia({ heroMedia, lang }) {
       focal: point,
       frameAspect: HERO_FRAME_ASPECTS[layout],
       sourceAspect,
-      startScale: media.motionProfile.startScale,
-      endScale: media.motionProfile.endScale,
+      startScale: Math.max(media.motionProfile.startScale, HERO_FRAME_ASPECTS[layout] / sourceAspect),
+      endScale: Math.max(media.motionProfile.startScale, HERO_FRAME_ASPECTS[layout] / sourceAspect) * (media.motionProfile.endScale / media.motionProfile.startScale),
     })]),
   );
   const style = [
+    ...Object.entries(HERO_FRAME_ASPECTS).map(([layout, aspect]) => `--hero-${layout}-cover-scale: ${focalPercent(Math.max(media.motionProfile.startScale, aspect / sourceAspect))}`),
     `--hero-wide-x: ${focalPercent(focal.wide.x)}`,
     `--hero-wide-y: ${focalPercent(focal.wide.y)}`,
     `--hero-stacked-x: ${focalPercent(focal.stacked.x)}`,
@@ -905,7 +906,7 @@ export function renderPage({ lang, site, works }) {
 
       <main>
         <section class="hero">
-          ${renderHeroMedia({ heroMedia, lang })}
+          <div class="hero-portrait-stage">${renderHeroMedia({ heroMedia, lang })}</div>
           <div class="hero-content">
             <p class="eyebrow">${escapeHtml(copy.heroEyebrow)}</p>
             <h1 aria-label="${escapeHtml(copy.heroTitle)}">${heroTitleLines}</h1>

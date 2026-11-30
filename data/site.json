@@ -1,38 +1,62 @@
 {
   "heroMedia": {
     "id": "site.hero",
-    "src": "/assets/portfolio/hsin-working-white-space.jpg",
+    "src": "/assets/portfolio/hsin-seorae-3554.jpg",
     "alt": {
-      "en": "Hsin-Hsin Yuan working on a laptop in a bright white studio",
-      "zh": "袁欣欣坐在明亮的白色工作室裡使用筆記型電腦"
+      "en": "Portrait of Hsin-Hsin Yuan smiling in a white top against a charcoal background",
+      "zh": "袁欣欣穿白色上衣，在深灰背景前微笑的肖像"
     },
-    "dimensions": {"width": 1280, "height": 960},
+    "dimensions": {
+      "width": 853,
+      "height": 1280
+    },
     "focalPoint": {
-      "wide": {"x": 0.38, "y": 0.78},
-      "stacked": {"x": 0.38, "y": 0.77},
-      "mobile": {"x": 0.38, "y": 0.78}
+      "wide": {
+        "x": 0.5,
+        "y": 0.04
+      },
+      "stacked": {
+        "x": 0.5,
+        "y": 0.04
+      },
+      "mobile": {
+        "x": 0.5,
+        "y": 0.04
+      }
     },
     "motion": "slow-push",
-    "sourceSha256": "dadc009a2a204581bdecd9b4ea90c18c054adeef03be33e6e9fabce7619f5ba2",
+    "sourceSha256": "55493f38743012270716708b9c09bbcd96156f686f42daac770b23c177377f1f",
     "delivery": {
-      "directory": "/assets/portfolio/hero",
+      "directory": "/assets/portfolio/hero-seorae",
       "formats": {
-        "avif": {"quality": 45},
-        "webp": {"quality": 82},
-        "jpeg": {"quality": 88}
+        "avif": {
+          "quality": 45
+        },
+        "webp": {
+          "quality": 82
+        },
+        "jpeg": {
+          "quality": 88
+        }
       },
       "profiles": {
         "mobile": {
           "media": "(max-width: 820px)",
           "sizes": "90vw",
-          "widths": [640, 960],
-          "preloadWidth": 960
+          "widths": [
+            640,
+            852
+          ],
+          "preloadWidth": 852
         },
         "desktop": {
           "media": "(min-width: 821px)",
           "sizes": "(min-width: 1281px) 47vw, 90vw",
-          "widths": [960, 1280],
-          "preloadWidth": 1280
+          "widths": [
+            640,
+            852
+          ],
+          "preloadWidth": 852
         }
       }
     },

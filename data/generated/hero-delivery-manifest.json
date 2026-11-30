@@ -1,95 +1,68 @@
 {
   "schemaVersion": 1,
   "source": {
-    "src": "/assets/portfolio/hsin-working-white-space.jpg",
-    "sha256": "dadc009a2a204581bdecd9b4ea90c18c054adeef03be33e6e9fabce7619f5ba2",
+    "src": "/assets/portfolio/hsin-seorae-3554.jpg",
+    "sha256": "55493f38743012270716708b9c09bbcd96156f686f42daac770b23c177377f1f",
     "dimensions": {
-      "width": 1280,
-      "height": 960
+      "width": 853,
+      "height": 1280
     }
   },
-  "recipeSha256": "783bfa6be3d50d35b84f5d1bde82657ea525b3271a02db414084fa75468d80ce",
+  "recipeSha256": "3f09a9c7e994f39d830c03367c12588f73d4b345483f11b744cbaf7be4ba198e",
   "derivatives": [
     {
-      "src": "/assets/portfolio/hero/hsin-working-white-space-640.avif",
+      "src": "/assets/portfolio/hero-seorae/hsin-seorae-3554-640.avif",
       "width": 640,
-      "height": 480,
-      "format": "avif",
-      "codecName": "av1",
-      "bytes": 3293,
-      "sha256": "6760b5ac33c2c07e14f404241ddcd07cc2042f38c2e5a12f3b1e45d001f42632"
-    },
-    {
-      "src": "/assets/portfolio/hero/hsin-working-white-space-640.webp",
-      "width": 640,
-      "height": 480,
-      "format": "webp",
-      "codecName": "webp",
-      "bytes": 7622,
-      "sha256": "ed2841858ce5d70704f2d6b2602af3381e62cbaa0e3b5d046705c53502299886"
-    },
-    {
-      "src": "/assets/portfolio/hero/hsin-working-white-space-640.jpg",
-      "width": 640,
-      "height": 480,
-      "format": "jpeg",
-      "codecName": "mjpeg",
-      "bytes": 11195,
-      "sha256": "4488f8192f6782c00f92a2026f7d0f65a13ce64c2838b0e403873b5e6695a185"
-    },
-    {
-      "src": "/assets/portfolio/hero/hsin-working-white-space-960.avif",
-      "width": 960,
-      "height": 720,
-      "format": "avif",
-      "codecName": "av1",
-      "bytes": 5867,
-      "sha256": "eb755ccc21e56ab3daeb14881132cd2ed5437d45010a68c96cada16a0f55a0d5"
-    },
-    {
-      "src": "/assets/portfolio/hero/hsin-working-white-space-960.webp",
-      "width": 960,
-      "height": 720,
-      "format": "webp",
-      "codecName": "webp",
-      "bytes": 14830,
-      "sha256": "e7d3eed63d9270108e27af6ef33a9e423bbb01ab4ff16cea4dd620c9d79c34e1"
-    },
-    {
-      "src": "/assets/portfolio/hero/hsin-working-white-space-960.jpg",
-      "width": 960,
-      "height": 720,
-      "format": "jpeg",
-      "codecName": "mjpeg",
-      "bytes": 21726,
-      "sha256": "916024ba6f145b0bb74da2497d467fcaad979be56a418f829c623d6fc3bf5891"
-    },
-    {
-      "src": "/assets/portfolio/hero/hsin-working-white-space-1280.avif",
-      "width": 1280,
       "height": 960,
       "format": "avif",
       "codecName": "av1",
-      "bytes": 9112,
-      "sha256": "62cf891369bb4db03a4d4d71ecfdb80b17b21d49b6304b18cb40ddbf06269e08"
+      "bytes": 6350,
+      "sha256": "828a2b1be1d980082de40807d58dad7a584385b5e813d9ed5e8b31478a851a27"
     },
     {
-      "src": "/assets/portfolio/hero/hsin-working-white-space-1280.webp",
-      "width": 1280,
+      "src": "/assets/portfolio/hero-seorae/hsin-seorae-3554-640.webp",
+      "width": 640,
       "height": 960,
       "format": "webp",
       "codecName": "webp",
-      "bytes": 24390,
-      "sha256": "eb3d1b9c834133d0d51f9e3ecafe53c206c3244b3eb6598f1d95c622c6b8b753"
+      "bytes": 19600,
+      "sha256": "05388f2dff7e8bf03588a31d9bdb105f05a18902670c2e03d31d10f1e2f8f432"
     },
     {
-      "src": "/assets/portfolio/hero/hsin-working-white-space-1280.jpg",
-      "width": 1280,
+      "src": "/assets/portfolio/hero-seorae/hsin-seorae-3554-640.jpg",
+      "width": 640,
       "height": 960,
       "format": "jpeg",
       "codecName": "mjpeg",
-      "bytes": 34673,
-      "sha256": "73b040542f1ca4412e4d366c54af8e6e6b1c3ea05f3b3a26e8c0f7dc299456e0"
+      "bytes": 25399,
+      "sha256": "985ee76307aae6a9e2179952fd8547d30c66d631fb1c6f779737e866c836baa9"
+    },
+    {
+      "src": "/assets/portfolio/hero-seorae/hsin-seorae-3554-852.avif",
+      "width": 852,
+      "height": 1278,
+      "format": "avif",
+      "codecName": "av1",
+      "bytes": 8314,
+      "sha256": "ac00c8c27e9aff3f39ce9456c70792dce7c012fec9d3df2e6c024141b14c390a"
+    },
+    {
+      "src": "/assets/portfolio/hero-seorae/hsin-seorae-3554-852.webp",
+      "width": 852,
+      "height": 1278,
+      "format": "webp",
+      "codecName": "webp",
+      "bytes": 30630,
+      "sha256": "0be218f21b80539be043669a9ebdcb03a6dacb2d593b0c3abf17791730829495"
+    },
+    {
+      "src": "/assets/portfolio/hero-seorae/hsin-seorae-3554-852.jpg",
+      "width": 852,
+      "height": 1278,
+      "format": "jpeg",
+      "codecName": "mjpeg",
+      "bytes": 38765,
+      "sha256": "664736d56c89d46f863595995bcf446dd0c401f08939d78fd6ddd2b90986da6b"
     }
   ]
 }

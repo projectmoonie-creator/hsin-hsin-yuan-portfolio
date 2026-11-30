@@ -436,3 +436,12 @@ packages.
 - Docs: canonical PageSpeed target and baseline semantics corrected; build-date sitemap `lastmod` and Chinese `lang` specificity remain out-of-scope candidates with no runtime expansion.
 - PageSpeed: required apex attempt returned Google 429 / daily quota 0, so no score is claimed; retry read-only on/after 2026-08-29 only when official service can complete.
 - Outcome: **PASS** after docs-only closeout commit is read back on the active branch; no second `main` push/Production, DNS/Search Console mutation, Contact, LinkedIn-path inclusion, or protected-file action.
+
+## 2026-12-01 — SEORAE portrait Production
+- Producer accepted 300px desktop / 220px mobile left-aligned chest-up portrait and authorized Production.
+- Baseline origin/main 39e1821; previous Production dpl_C4EN9CZj7kinLQGVyGkSQ9Y4mUtS retained for rollback.
+- 181 tests, build, Figma export, design-contract audit, Hero/Featured integrity, dependency audit and diff check pass.
+- English/Chinese desktop1440 and mobile390 visually verified; accepted-preview source and asset parity verified.
+- Same-environment independent review PASS. External Claude/Gemini dispatch blocked before transmission by approval review; no dual-provider consensus claimed.
+- Contact, credentials, domain settings, dependencies and non-Hero copy unchanged.
+- Ready production/readback verification follows this commit.

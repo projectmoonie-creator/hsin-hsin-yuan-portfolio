@@ -20,12 +20,12 @@ test("Hero delivery helper derives responsive candidates from the canonical sour
   });
 
   assert.equal(delivery.profiles.mobile.sources.avif.srcset,
-    "/assets/portfolio/hero/hsin-working-white-space-640.avif 640w, /assets/portfolio/hero/hsin-working-white-space-960.avif 960w");
+    "/assets/portfolio/hero-seorae/hsin-seorae-3554-640.avif 640w, /assets/portfolio/hero-seorae/hsin-seorae-3554-852.avif 852w");
   assert.equal(delivery.profiles.desktop.sources.jpeg.srcset,
-    "/assets/portfolio/hero/hsin-working-white-space-960.jpg 960w, /assets/portfolio/hero/hsin-working-white-space-1280.jpg 1280w");
+    "/assets/portfolio/hero-seorae/hsin-seorae-3554-640.jpg 640w, /assets/portfolio/hero-seorae/hsin-seorae-3554-852.jpg 852w");
   assert.deepEqual(delivery.profiles.mobile.preload, {
-    href: "/assets/portfolio/hero/hsin-working-white-space-960.avif",
-    srcset: "/assets/portfolio/hero/hsin-working-white-space-640.avif 640w, /assets/portfolio/hero/hsin-working-white-space-960.avif 960w",
+    href: "/assets/portfolio/hero-seorae/hsin-seorae-3554-852.avif",
+    srcset: "/assets/portfolio/hero-seorae/hsin-seorae-3554-640.avif 640w, /assets/portfolio/hero-seorae/hsin-seorae-3554-852.avif 852w",
     sizes: "90vw",
     media: "(max-width: 820px)",
     type: "image/avif",
@@ -39,8 +39,8 @@ test("canonical Hero source hash and generated derivative formats are verified",
   const sourcePath = join(root, "public", rawSite.heroMedia.src.slice(1));
   const sourceHash = createHash("sha256").update(readFileSync(sourcePath)).digest("hex");
   assert.equal(rawSite.heroMedia.sourceSha256,
-    "dadc009a2a204581bdecd9b4ea90c18c054adeef03be33e6e9fabce7619f5ba2");
-  assert.deepEqual(rawSite.heroMedia.dimensions, { width: 1280, height: 960 });
+    "55493f38743012270716708b9c09bbcd96156f686f42daac770b23c177377f1f");
+  assert.deepEqual(rawSite.heroMedia.dimensions, { width: 853, height: 1280 });
   assert.equal(sourceHash, rawSite.heroMedia.sourceSha256);
 
   const expected = deliveryModule.buildHeroDerivativeInventory({
@@ -48,18 +48,18 @@ test("canonical Hero source hash and generated derivative formats are verified",
     dimensions: rawSite.heroMedia.dimensions,
     delivery: rawSite.heroMedia.delivery,
   });
-  assert.equal(expected.length, 9);
-  assert.deepEqual([...new Set(expected.map((item) => item.width))], [640, 960, 1280]);
+  assert.equal(expected.length, 6);
+  assert.deepEqual([...new Set(expected.map((item) => item.width))], [640, 852]);
   assert.deepEqual([...new Set(expected.map((item) => item.format))], ["avif", "webp", "jpeg"]);
 
   const verified = deliveryModule.verifyHeroDerivativeSet({
     root,
     heroMedia: rawSite.heroMedia,
   });
-  assert.equal(verified.length, 9);
+  assert.equal(verified.length, 6);
   assert.deepEqual(
     [...new Set(verified.map((item) => `${item.width}x${item.height}`))],
-    ["640x480", "960x720", "1280x960"],
+    ["640x960", "852x1278"],
   );
   assert.deepEqual([...new Set(verified.map((item) => item.codecName))], ["av1", "webp", "mjpeg"]);
   assert.ok(verified.every((item) => item.bytes > 0));
@@ -77,7 +77,7 @@ test("generated Hero manifest binds every derivative to the canonical source and
     manifest.recipeSha256,
     deliveryModule.heroDeliveryRecipeSha256(rawSite.heroMedia),
   );
-  assert.equal(manifest.derivatives.length, 9);
+  assert.equal(manifest.derivatives.length, 6);
 
   for (const derivative of manifest.derivatives) {
     const bytes = readFileSync(join(root, "public", derivative.src.slice(1)));

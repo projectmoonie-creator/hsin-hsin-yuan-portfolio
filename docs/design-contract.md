@@ -303,6 +303,14 @@ Work Press and global Press are different schemas.
   checked-in source, recipe, manifest, and all derivative hashes still agree
   before replacing `dist`. Public JPEGs must contain no APP1, APP13, or COM
   metadata segments.
+- Approved SEORAE portrait variant (2026-12-01): above `1280px`, retain two
+  columns. The portrait is left-aligned, 4:5, at most 300×375 CSS pixels;
+  at/below `820px`, at most 220×275. A 550px desktop / 325px mobile stage
+  uses decorative CSS outline/short-rule elements to occupy the remaining space.
+  Never generate or extend the subject. The source is the producer-retouched
+  3554 JPEG; preserve chest-up crop, 4% vertical focal point, and slow push.
+  Responsive cover scale is at least frame-aspect/source-aspect in both static
+  and animated states. Figma portrait dimensions follow the same approved sizes.
 - Above `1280px`, Hero uses the approved two-column composition.
 - At `1280px` and below, Hero stacks to one column.
 - At `980px` and below, Archive becomes one column.

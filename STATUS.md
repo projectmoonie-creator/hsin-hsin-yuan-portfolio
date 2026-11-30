@@ -1965,3 +1965,7 @@ mobile network-budget finding.
    `docs/reviews/authorization-friction-governance-durability-resolution-2026-08-13.md`,
    verify the current portfolio branch against its origin tip, and do not
    reopen the accepted governance design during the Contact package.
+
+## 2026-12-01 — Approved SEORAE cover Production package
+Producer: 「這樣大小可以了，幫我把這版換到正式網站上，桌機跟手機都用這個版本。」
+Authorized: preserve accepted preview geometry; isolated local implementation/tests/review, commit, deploy to existing Production project and canonical domains, readback; no Contact submission/configuration, domain changes, purchases or generative photo edits. The authorized Production release includes the necessary non-force main fast-forward push and exact remote/deployment readback through the existing Git integration; no force push, branch deletion, domain change, or unrelated source edits. Source is retained on origin/main. Current previous deployment dpl_C4EN9CZj7kinLQGVyGkSQ9Y4mUtS; baseline origin/main 39e1821. End condition: Ready deployment and desktop/mobile verified at canonical URL.
